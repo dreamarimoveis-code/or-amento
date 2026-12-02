@@ -9,8 +9,6 @@ import { num, uid } from "@/lib/format";
 import { defaultPrices, useApp } from "@/state/AppState";
 import type { Cat, PriceRow } from "@/types";
 
-const cell = "min-h-11 border-2 px-2 py-1.5 text-base";
-
 export function PricesView() {
   const { prices, setPrices } = useApp();
   const [cat, setCat] = useState<Cat | "">("");
@@ -28,12 +26,12 @@ export function PricesView() {
           Preços <b>médios</b> de referência. Mude para os preços da sua cidade — fica salvo.
         </p>
       </div>
-      <section className="rounded-2xl border border-border bg-white p-5 shadow-soft">
+      <section className="rounded-2xl border border-border bg-white p-4 shadow-soft sm:p-5">
         <div className="mb-4 rounded-xl bg-brand-light px-4 py-3 text-[15px]">
-          Cada item tem 3 preços: <b>Mais barato</b>, <b>Normal</b> (médio) e <b>Mais caro</b>. No orçamento você escolhe qual usar. Os valores são estimativas e variam por cidade e fornecedor.
+          Cada item tem 3 preços: <b>Mais barato</b>, <b>Normal</b> e <b>Mais caro</b>. No orçamento você escolhe qual usar.
         </div>
-        <div className="mb-3.5 flex flex-wrap items-center gap-2.5">
-          <Input type="search" className="min-w-[200px] flex-1" placeholder="Procurar (ex.: cimento, reboco, piso)" value={q} onChange={(e) => setQ(e.target.value)} />
+        <div className="mb-3.5 grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:items-center sm:gap-2.5">
+          <Input type="search" className="col-span-2 sm:min-w-[200px] sm:flex-1" placeholder="Procurar (ex.: cimento, reboco, piso)" value={q} onChange={(e) => setQ(e.target.value)} />
           <Button
             onClick={() => {
               setPrices((x) => [{ id: uid(), cat: cat || "mo", nome: "Novo item", un: "un", min: 0, med: 0, max: 0 }, ...x]);
@@ -53,7 +51,7 @@ export function PricesView() {
             Voltar ao padrão
           </Button>
         </div>
-        <div className="mb-3.5 flex flex-wrap gap-2">
+        <div className="no-scrollbar -mx-4 mb-3.5 flex gap-2 overflow-x-auto px-4 sm:mx-0 sm:flex-wrap sm:px-0">
           <Chip on={cat === ""} onClick={() => setCat("")}>
             Todos
           </Chip>
@@ -64,70 +62,55 @@ export function PricesView() {
           ))}
         </div>
 
-        <div className="overflow-x-auto">
-          <table className="w-full border-collapse">
-            <thead>
-              <tr className="border-b border-border text-left text-xs font-medium text-steel-5">
-                {["Tipo", "Nome", "Unidade", "Mais barato", "Normal", "Mais caro", ""].map((h, i) => (
-                  <th key={i} className="whitespace-nowrap p-2.5">
-                    {h}
-                  </th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              {list.length === 0 && (
-                <tr>
-                  <td colSpan={7} className="p-8 text-center text-steel-5">
-                    <b className="text-xl text-foreground">Nada encontrado</b>
-                  </td>
-                </tr>
-              )}
-              {list.map((p) => (
-                <tr key={p.id} className="border-b border-steel-2">
-                  <td className="p-1.5">
-                    <select value={p.cat} onChange={(e) => edit(p.id, { cat: e.target.value as Cat })} className={`${cell} w-[150px] rounded-lg border-input bg-white`} aria-label="Tipo">
-                      {(Object.keys(CATEGORIAS) as Cat[]).map((k) => (
-                        <option key={k} value={k}>
-                          {CATEGORIAS[k]}
-                        </option>
-                      ))}
-                    </select>
-                  </td>
-                  <td className="p-1.5">
-                    <Input className={`${cell} min-w-[230px] text-base`} value={p.nome} onChange={(e) => edit(p.id, { nome: e.target.value })} aria-label="Nome" />
-                  </td>
-                  <td className="p-1.5">
-                    <Input className={`${cell} w-[84px] text-base`} value={p.un} onChange={(e) => edit(p.id, { un: e.target.value })} aria-label="Unidade" />
-                  </td>
-                  {(["min", "med", "max"] as const).map((f) => (
-                    <td key={f} className="p-1.5">
-                      <Input
-                        type="number"
-                        step="0.01"
-                        min={0}
-                        className={`${cell} w-[112px] text-base ${f === "med" ? "font-semibold" : ""}`}
-                        value={p[f]}
-                        onChange={(e) => edit(p.id, { [f]: num(e.target.value) })}
-                        aria-label={f}
-                      />
-                    </td>
+        <div className="grid gap-2.5">
+          {list.length === 0 && (
+            <div className="p-8 text-center text-steel-5">
+              <b className="text-base font-medium text-foreground">Nada encontrado</b>
+            </div>
+          )}
+          {list.map((p) => (
+            <div key={p.id} className="rounded-xl border border-border bg-white p-3">
+              <div className="flex items-center gap-2">
+                <Input className="min-h-11 flex-1 font-medium" value={p.nome} onChange={(e) => edit(p.id, { nome: e.target.value })} aria-label="Nome" />
+                <button
+                  type="button"
+                  aria-label="Apagar"
+                  title="Apagar"
+                  onClick={() => window.confirm("Apagar este item da tabela de preços?") && setPrices((x) => x.filter((r) => r.id !== p.id))}
+                  className="grid h-11 w-11 shrink-0 place-items-center rounded-lg text-steel-5 hover:bg-red-50 hover:text-red-700"
+                >
+                  <Trash2 className="h-5 w-5" />
+                </button>
+              </div>
+              <div className="mt-2.5 grid grid-cols-[1fr_88px] gap-2">
+                <select value={p.cat} onChange={(e) => edit(p.id, { cat: e.target.value as Cat })} className="min-h-11 rounded-xl border border-input bg-white px-3 text-base" aria-label="Tipo">
+                  {(Object.keys(CATEGORIAS) as Cat[]).map((k) => (
+                    <option key={k} value={k}>
+                      {CATEGORIAS[k]}
+                    </option>
                   ))}
-                  <td className="p-1.5">
-                    <button
-                      type="button"
-                      aria-label="Apagar"
-                      title="Apagar"
-                      onClick={() => window.confirm("Apagar este item da tabela de preços?") && setPrices((x) => x.filter((r) => r.id !== p.id))}
-                      className="grid h-11 w-11 place-items-center rounded-xl text-steel-5 hover:bg-red-50 hover:text-red-700"
-                    >
-                      <Trash2 className="h-5 w-5" />
-                    </button>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+                </select>
+                <Input className="min-h-11" value={p.un} onChange={(e) => edit(p.id, { un: e.target.value })} aria-label="Unidade" placeholder="un" />
+              </div>
+              <div className="mt-2.5 grid grid-cols-3 gap-2">
+                {(["min", "med", "max"] as const).map((f) => (
+                  <label key={f} className="block">
+                    <span className="mb-0.5 block text-xs font-medium text-steel-5">{f === "min" ? "Mais barato" : f === "med" ? "Normal" : "Mais caro"}</span>
+                    <Input
+                      type="number"
+                      inputMode="decimal"
+                      step="0.01"
+                      min={0}
+                      className={`min-h-11 px-2 text-right ${f === "med" ? "font-semibold" : ""}`}
+                      value={p[f]}
+                      onChange={(e) => edit(p.id, { [f]: num(e.target.value) })}
+                      aria-label={f}
+                    />
+                  </label>
+                ))}
+              </div>
+            </div>
+          ))}
         </div>
         <p className="mt-3 text-[15px] text-steel-5">
           Mostrando {list.length} de {prices.length} itens.

@@ -18,7 +18,7 @@ export function StepCliente({ onCompany }: { onCompany: () => void }) {
         lead="Escreva o nome de quem pediu o serviço e onde vai ser a obra."
         speak="Passo 1. Quem é o cliente? Escreva o nome do cliente, o telefone e o endereço onde vai ser a obra. Depois toque em Continuar."
       />
-      <div className="mb-4 rounded-2xl border border-border bg-white p-5 shadow-soft">
+      <div className="mb-4 rounded-2xl border border-border bg-white p-4 shadow-soft sm:p-5">
         <div className="grid gap-4">
           <Field label="Nome do cliente">
             <Input value={quote.client.name} onChange={(e) => setClient("name", e.target.value)} placeholder="Ex.: Maria da Silva" autoComplete="off" />

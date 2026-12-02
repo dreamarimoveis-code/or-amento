@@ -59,9 +59,9 @@ export function HistoryView({ onOpen }: { onOpen: () => void }) {
         <p className="text-base text-steel-5">Aqui ficam os orçamentos que você salvou neste aparelho.</p>
       </div>
       <section className="overflow-hidden rounded-2xl border border-border bg-white shadow-soft">
-        <header className="flex flex-wrap items-center justify-between gap-2 border-b border-border px-5 py-3 font-semibold">
+        <header className="flex flex-wrap items-center justify-between gap-2 border-b border-border px-4 py-3 font-semibold sm:px-5">
           <span>Orçamentos salvos</span>
-          <span className="flex flex-wrap gap-2">
+          <span className="flex w-full flex-wrap gap-2 sm:w-auto">
             <Button size="sm" variant="outline" onClick={exportBackup}>
               Fazer cópia de segurança
             </Button>
@@ -88,7 +88,7 @@ export function HistoryView({ onOpen }: { onOpen: () => void }) {
           </div>
         ) : (
           history.map((h) => (
-            <div key={h.id} className="flex flex-wrap items-center gap-3 border-b border-border px-5 py-3.5 last:border-0">
+            <div key={h.id} className="flex flex-wrap items-center gap-3 border-b border-border px-4 py-3.5 last:border-0 sm:px-5">
               <span className="rounded-md bg-steel-1 px-2.5 py-1 text-sm font-medium text-ink-3">Nº {h.num}</span>
               <div className="min-w-[180px] flex-1">
                 <b>{h.client?.name || "Cliente sem nome"}</b>
@@ -97,17 +97,17 @@ export function HistoryView({ onOpen }: { onOpen: () => void }) {
                 </small>
               </div>
               <span className="text-lg font-semibold">{money(h.total || 0)}</span>
-              <div className="flex flex-wrap gap-1.5">
-                <Button size="sm" onClick={() => open(h)}>
+              <div className="grid w-full grid-cols-4 gap-1.5 sm:flex sm:w-auto">
+                <Button size="sm" className="px-2" onClick={() => open(h)}>
                   Abrir
                 </Button>
-                <Button size="sm" variant="outline" onClick={() => exportPdf(h, company)}>
+                <Button size="sm" variant="outline" className="px-2" onClick={() => exportPdf(h, company)}>
                   PDF
                 </Button>
-                <Button size="sm" variant="outline" onClick={() => dup(h)}>
+                <Button size="sm" variant="outline" className="px-2" onClick={() => dup(h)}>
                   Copiar
                 </Button>
-                <Button size="sm" variant="danger" onClick={() => del(h)}>
+                <Button size="sm" variant="danger" className="px-2" onClick={() => del(h)}>
                   Apagar
                 </Button>
               </div>

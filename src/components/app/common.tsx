@@ -14,7 +14,7 @@ export function Field({ label, children, className }: { label: ReactNode; childr
 /** Cartão simples com título */
 export function Card({ title, sub, children, className }: { title: ReactNode; sub?: ReactNode; children: ReactNode; className?: string }) {
   return (
-    <section className={cn("mb-4 rounded-2xl border border-border bg-white p-5 shadow-soft", className)}>
+    <section className={cn("mb-4 rounded-2xl border border-border bg-white p-4 shadow-soft sm:p-5", className)}>
       <header className="mb-4 flex flex-wrap items-baseline justify-between gap-2">
         <h3 className="text-[17px] font-semibold">{title}</h3>
         {sub && <span className="text-sm text-steel-5">{sub}</span>}
@@ -31,7 +31,7 @@ export function Chip({ on, children, onClick }: { on?: boolean; children: ReactN
       type="button"
       onClick={onClick}
       className={cn(
-        "min-h-10 rounded-full border px-4 py-1.5 text-[15px] font-medium transition",
+        "min-h-10 shrink-0 whitespace-nowrap rounded-full border px-4 py-1.5 text-[15px] font-medium transition",
         on ? "border-ink bg-ink text-white" : "border-input bg-white hover:bg-secondary",
       )}
     >

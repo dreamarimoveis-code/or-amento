@@ -50,7 +50,7 @@ export const StepServicos = forwardRef<HTMLDivElement, { shake: boolean }>(funct
               key={s.id}
               type="button"
               onClick={() => setSvc(s)}
-              className="relative flex min-h-[120px] flex-col items-center justify-center gap-1 rounded-xl border border-border bg-white px-2.5 py-4 text-center shadow-soft transition hover:border-ink active:scale-[.98]"
+              className="relative flex min-h-[108px] flex-col items-center justify-center gap-1 rounded-xl border border-border bg-white px-2.5 py-3 text-center shadow-soft transition hover:border-ink active:scale-[.98]"
             >
               {n > 0 && (
                 <span className="absolute right-2 top-2 grid h-6 min-w-6 place-items-center rounded-full bg-ink px-1.5 text-xs font-semibold text-white">

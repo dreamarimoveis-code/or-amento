@@ -27,11 +27,12 @@ const DialogContent = React.forwardRef<React.ElementRef<typeof DialogPrimitive.C
       <DialogPrimitive.Content
         ref={ref}
         className={cn(
-          "fixed left-1/2 top-1/2 z-50 flex max-h-[calc(100vh-20px)] w-[min(560px,calc(100vw-20px))] -translate-x-1/2 -translate-y-1/2 flex-col overflow-hidden rounded-2xl bg-white shadow-pop data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95",
+          "fixed inset-x-0 bottom-0 z-50 flex max-h-[92dvh] w-full flex-col overflow-hidden rounded-t-3xl bg-white shadow-pop data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:slide-out-to-bottom data-[state=open]:slide-in-from-bottom sm:inset-x-auto sm:bottom-auto sm:left-1/2 sm:top-1/2 sm:max-h-[calc(100vh-40px)] sm:w-[560px] sm:-translate-x-1/2 sm:-translate-y-1/2 sm:rounded-2xl sm:data-[state=closed]:zoom-out-95 sm:data-[state=open]:zoom-in-95 sm:data-[state=closed]:slide-out-to-bottom-0 sm:data-[state=open]:slide-in-from-bottom-0",
           className,
         )}
         {...props}
       >
+        <span aria-hidden className="mx-auto mt-2 h-1 w-10 shrink-0 rounded-full bg-steel-3 sm:hidden" />
         {children}
       </DialogPrimitive.Content>
     </DialogPortal>
@@ -41,10 +42,10 @@ DialogContent.displayName = DialogPrimitive.Content.displayName;
 
 /** Cabeçalho preto com botão de fechar grande */
 const DialogHeader = ({ className, children, dark = true, closable = true, ...props }: React.HTMLAttributes<HTMLDivElement> & { dark?: boolean; closable?: boolean }) => (
-  <div className={cn("flex items-center justify-between gap-3 border-b border-border py-3 pl-5 pr-3", className)} {...props}>
+  <div className={cn("flex items-center justify-between gap-3 border-b border-border py-2.5 pl-5 pr-2.5", className)} {...props}>
     {children}
     {closable && (
-      <DialogPrimitive.Close className="grid h-9 w-9 shrink-0 place-items-center rounded-lg text-steel-5 hover:bg-secondary hover:text-foreground" aria-label="Fechar">
+      <DialogPrimitive.Close className="grid h-11 w-11 shrink-0 place-items-center rounded-lg text-steel-5 hover:bg-secondary hover:text-foreground" aria-label="Fechar">
         <X className="h-5 w-5" />
       </DialogPrimitive.Close>
     )}
@@ -61,6 +62,6 @@ const DialogDescription = React.forwardRef<React.ElementRef<typeof DialogPrimiti
 );
 DialogDescription.displayName = DialogPrimitive.Description.displayName;
 
-const DialogBody = ({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) => <div className={cn("overflow-y-auto px-5 pb-5 pt-4", className)} {...props} />;
+const DialogBody = ({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) => <div className={cn("overflow-y-auto overscroll-contain px-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-4", className)} {...props} />;
 
 export { Dialog, DialogPortal, DialogOverlay, DialogClose, DialogTrigger, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogBody };

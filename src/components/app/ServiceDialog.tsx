@@ -60,7 +60,7 @@ function Inner({ svc, onClose, onAdd }: { svc: Service; onClose: () => void; onA
         </DialogTitle>
       </DialogHeader>
       <DialogDescription>Informe a quantidade para calcular o valor do serviço.</DialogDescription>
-      <DialogBody>
+      <DialogBody className="pb-0">
         <div className="mb-5">
           <span className="mb-2 block text-base font-semibold">{isDia ? "1. Quantos dias de trabalho?" : "1. Quantos m² (metros quadrados)?"}</span>
           <div className="flex items-center gap-2">
@@ -167,7 +167,7 @@ function Inner({ svc, onClose, onAdd }: { svc: Service; onClose: () => void; onA
           )}
         </div>
 
-        <div className="mt-5 grid gap-2.5">
+        <div className="sticky bottom-0 -mx-5 mt-5 grid gap-2 border-t border-border bg-white px-5 pb-1 pt-3">
           <Button size="xl" disabled={!(q > 0)} onClick={add}>
             Adicionar ao orçamento
           </Button>

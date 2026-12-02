@@ -52,34 +52,34 @@ export function ItemsList() {
                   <Trash2 className="h-5 w-5" />
                 </button>
 
-                <div className="col-span-2 flex flex-wrap items-end gap-x-4 gap-y-2.5">
-                  <div>
+                <div className="col-span-2 flex flex-wrap items-end gap-x-2 gap-y-3">
+                  <div className="w-full">
                     <span className="mb-0.5 block text-xs font-medium text-steel-5">Quantidade</span>
                     <div className="flex items-center gap-1">
-                      <button type="button" onClick={() => bump(it, -1)} aria-label="Menos" className="h-11 w-10 rounded-lg border border-input bg-white text-xl leading-none hover:bg-secondary">
+                      <button type="button" onClick={() => bump(it, -1)} aria-label="Menos" className="h-11 w-11 rounded-lg border border-input bg-white text-xl leading-none hover:bg-secondary active:bg-secondary">
                         −
                       </button>
-                      <Input type="number" inputMode="decimal" min={0} step="any" value={it.qty} onChange={(e) => update(it.id, { qty: e.target.value })} className="min-h-11 w-[72px] px-1 text-center" />
-                      <button type="button" onClick={() => bump(it, 1)} aria-label="Mais" className="h-11 w-10 rounded-lg border border-input bg-white text-xl leading-none hover:bg-secondary">
+                      <Input type="number" inputMode="decimal" min={0} step="any" value={it.qty} onChange={(e) => update(it.id, { qty: e.target.value })} className="min-h-11 w-[68px] px-1 text-center" />
+                      <button type="button" onClick={() => bump(it, 1)} aria-label="Mais" className="h-11 w-11 rounded-lg border border-input bg-white text-xl leading-none hover:bg-secondary active:bg-secondary">
                         +
                       </button>
-                      <span className="min-w-[34px] pl-1 text-sm text-steel-5">{it.un}</span>
+                      <span className="min-w-[28px] pl-1 text-sm text-steel-5">{it.un}</span>
                     </div>
                   </div>
-                  <div>
-                    <span className="mb-0.5 block text-xs font-medium text-steel-5">Preço de cada (R$)</span>
-                    <Input type="number" inputMode="decimal" min={0} step="0.01" value={it.price} onChange={(e) => setPrice(it, e.target.value)} className="min-h-11 w-[112px] text-right" />
+                  <div className="w-[104px]">
+                    <span className="mb-0.5 block text-xs font-medium text-steel-5">Preço (R$)</span>
+                    <Input type="number" inputMode="decimal" min={0} step="0.01" value={it.price} onChange={(e) => setPrice(it, e.target.value)} className="min-h-11 text-right" />
                   </div>
                   {it.min != null && (
-                    <div>
-                      <span className="mb-0.5 block text-xs font-medium text-steel-5">Preço</span>
+                    <div className="min-w-0 flex-1">
+                      <span className="mb-0.5 block text-xs font-medium text-steel-5">Faixa de preço</span>
                       <div className="flex overflow-hidden rounded-lg border border-input">
                         {(["min", "med", "max"] as Tier[]).map((t) => (
                           <button
                             key={t}
                             type="button"
                             onClick={() => update(it.id, { ref: t, price: it[t] })}
-                            className={cn("min-h-10 border-r border-input px-2.5 text-sm font-medium last:border-0", it.ref === t ? "bg-ink text-white" : "bg-white")}
+                            className={cn("min-h-11 flex-1 border-r border-input px-1 text-[13px] font-medium last:border-0 sm:px-2.5 sm:text-sm", it.ref === t ? "bg-ink text-white" : "bg-white")}
                           >
                             {TIER_NAME[t]}
                           </button>
@@ -87,8 +87,8 @@ export function ItemsList() {
                       </div>
                     </div>
                   )}
-                  <div className="ml-auto text-right">
-                    <span className="mb-0.5 block text-xs font-medium text-steel-5">Total</span>
+                  <div className="flex w-full items-center justify-between border-t border-border pt-2.5">
+                    <span className="text-sm text-steel-5">Total do item</span>
                     <b className="whitespace-nowrap text-xl font-semibold">{money(num(it.qty) * num(it.price))}</b>
                   </div>
                 </div>

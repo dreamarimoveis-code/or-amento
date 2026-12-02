@@ -30,12 +30,14 @@
 
 @layer base {
   * { @apply border-border; -webkit-tap-highlight-color: transparent; }
-  html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+  html { scroll-behavior: smooth; scroll-padding-top: 72px; -webkit-text-size-adjust: 100%; }
   body { @apply bg-[#fafaf8] font-sans text-[17px] leading-relaxed text-foreground antialiased; }
   :focus-visible { outline: 2px solid #111; outline-offset: 2px; }
 }
 
 @layer components {
+  .no-scrollbar { scrollbar-width: none; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
   .eyebrow { @apply text-[13px] font-medium tracking-wide text-steel-5; }
 }
 

@@ -26,8 +26,8 @@ const FAQ = [
   ["O cálculo de material é exato?", "É uma estimativa com 10% de perda. Confira com a sua experiência antes de fechar o valor."],
 ];
 
-const CTA = ({ children, dark }: { children: ReactNode; dark?: boolean }) => (
-  <Button asChild size="lg" variant={dark ? "default" : "dark"} className="px-7">
+const CTA = ({ children, dark, full }: { children: ReactNode; dark?: boolean; full?: boolean }) => (
+  <Button asChild size="lg" variant={dark ? "default" : "dark"} className={`px-7 ${full ? "w-full sm:w-auto" : ""}`}>
     <Link to="/app">
       {children} <ArrowRight className="h-4 w-4" />
     </Link>
@@ -62,14 +62,14 @@ const Index = () => (
 
     <main>
       {/* HERO */}
-      <section className="mx-auto grid max-w-[1080px] items-center gap-12 px-5 pb-16 pt-14 md:grid-cols-[1.1fr_.9fr] md:pb-24 md:pt-24">
+      <section className="mx-auto grid max-w-[1080px] items-center gap-12 px-5 pb-12 pt-10 md:grid-cols-[1.1fr_.9fr] md:pb-24 md:pt-24">
         <div>
-          <h1 className="mb-5 text-[clamp(36px,5.6vw,60px)] font-semibold leading-[1.05] tracking-tight">
+          <h1 className="mb-5 text-[clamp(34px,5.6vw,60px)] font-semibold leading-[1.05] tracking-tight">
             Orçamento de obra pronto em <span className="rounded bg-brand px-1.5">minutos.</span>
           </h1>
-          <p className="mb-8 max-w-[36ch] text-xl text-steel-5">Escolha o serviço, diga os m² e o material é calculado sozinho. O PDF sai pronto para enviar.</p>
+          <p className="mb-7 max-w-[36ch] text-lg text-steel-5 sm:text-xl">Escolha o serviço, diga os m² e o material é calculado sozinho. O PDF sai pronto para enviar.</p>
           <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
-            <CTA>Fazer meu orçamento</CTA>
+            <CTA full>Fazer meu orçamento</CTA>
             <span className="text-sm text-steel-5">Grátis · sem login · sem cadastro</span>
           </div>
         </div>
@@ -111,16 +111,16 @@ const Index = () => (
       </section>
 
       {/* COMO FUNCIONA */}
-      <section id="como" className="border-y border-border bg-white py-16 md:py-20">
+      <section id="como" className="border-y border-border bg-white py-12 md:py-20">
         <div className="mx-auto max-w-[1080px] px-5">
           <Label>Como funciona</Label>
           <H2>Quatro passos, sem complicação.</H2>
-          <ol className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+          <ol className="mt-8 grid grid-cols-2 gap-x-5 gap-y-7 lg:grid-cols-4">
             {STEPS.map(([t, d], i) => (
               <li key={t}>
                 <span className="mb-3 grid h-8 w-8 place-items-center rounded-full bg-brand text-sm font-semibold">{i + 1}</span>
-                <h3 className="mb-1 text-lg font-semibold">{t}</h3>
-                <p className="text-base text-steel-5">{d}</p>
+                <h3 className="mb-1 text-base font-semibold sm:text-lg">{t}</h3>
+                <p className="text-sm text-steel-5 sm:text-base">{d}</p>
               </li>
             ))}
           </ol>
@@ -128,12 +128,12 @@ const Index = () => (
       </section>
 
       {/* MATERIAL */}
-      <section className="mx-auto grid max-w-[1080px] items-center gap-10 px-5 py-16 md:grid-cols-2 md:gap-16 md:py-24">
+      <section className="mx-auto grid max-w-[1080px] items-center gap-10 px-5 py-12 md:grid-cols-2 md:gap-16 md:py-24">
         <div>
           <Label>Material</Label>
           <H2>Você diz os m². Ele calcula o resto.</H2>
           <p className="mb-6 max-w-[40ch] text-steel-5">Tijolo, cimento, areia, cal, argamassa e rejunte, já com a perda de obra. Não sabe os m²? Digite largura e altura.</p>
-          <CTA>Experimentar</CTA>
+          <CTA full>Experimentar</CTA>
         </div>
         <div className="rounded-2xl border border-border bg-white p-6 shadow-soft" aria-label="Exemplo de cálculo">
           <div className="mb-4 flex items-center justify-between">
@@ -156,16 +156,16 @@ const Index = () => (
       </section>
 
       {/* RECURSOS */}
-      <section id="recursos" className="border-y border-border bg-white py-16 md:py-20">
+      <section id="recursos" className="border-y border-border bg-white py-12 md:py-20">
         <div className="mx-auto max-w-[1080px] px-5">
           <Label>Recursos</Label>
           <H2>Simples de verdade.</H2>
-          <div className="mt-10 grid gap-x-10 gap-y-9 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-8 grid grid-cols-2 gap-x-5 gap-y-8 lg:grid-cols-3 lg:gap-x-10">
             {FEATS.map(([Icon, t, d]) => (
               <article key={t}>
                 <Icon className="mb-3 h-6 w-6" strokeWidth={1.75} />
-                <h3 className="mb-1 text-lg font-semibold">{t}</h3>
-                <p className="text-base text-steel-5">{d}</p>
+                <h3 className="mb-1 text-base font-semibold sm:text-lg">{t}</h3>
+                <p className="text-sm text-steel-5 sm:text-base">{d}</p>
               </article>
             ))}
           </div>
@@ -173,7 +173,7 @@ const Index = () => (
       </section>
 
       {/* FAQ */}
-      <section id="duvidas" className="mx-auto max-w-[760px] px-5 py-16 md:py-24">
+      <section id="duvidas" className="mx-auto max-w-[760px] px-5 py-12 md:py-24">
         <Label>Dúvidas</Label>
         <H2>Perguntas frequentes</H2>
         <div className="mt-8 divide-y divide-border border-y border-border">
@@ -190,11 +190,11 @@ const Index = () => (
       </section>
 
       {/* CTA FINAL */}
-      <section className="mx-auto max-w-[1080px] px-5 pb-20">
-        <div className="rounded-3xl bg-ink px-6 py-14 text-center text-white md:py-16">
+      <section className="mx-auto max-w-[1080px] px-5 pb-14 md:pb-20">
+        <div className="rounded-3xl bg-ink px-5 py-12 text-center text-white md:py-16">
           <h2 className="mx-auto mb-3 max-w-[20ch] text-[clamp(26px,4vw,40px)] font-semibold leading-[1.15] tracking-tight">Seu próximo orçamento em 5 minutos.</h2>
           <p className="mb-7 text-steel-3">Grátis, sem login e sem complicação.</p>
-          <CTA dark>Fazer meu orçamento</CTA>
+          <CTA dark full>Fazer meu orçamento</CTA>
         </div>
       </section>
     </main>

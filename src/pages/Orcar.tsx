@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { toast } from "sonner";
-import { Check, CircleHelp, ClipboardList, FolderOpen, HardHat, Plus, Tags, type LucideIcon } from "lucide-react";
+import { Check, ChevronLeft, CircleHelp, ClipboardList, FolderOpen, HardHat, Plus, Tags, type LucideIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { StepCliente } from "@/components/app/steps/StepCliente";
 import { StepServicos } from "@/components/app/steps/StepServicos";
@@ -77,42 +77,57 @@ function Builder() {
   };
 
   return (
-    <div className="min-h-screen pb-28">
+    <div className="min-h-dvh pb-32">
       <header className="sticky top-0 z-30 border-b border-border bg-white/90 backdrop-blur">
-        <div className="mx-auto flex max-w-[1100px] flex-wrap items-center gap-x-4 gap-y-1 px-4 py-2">
+        <div className="mx-auto flex max-w-[1100px] items-center gap-4 px-4 py-2">
           <Link to="/" className="flex items-center gap-2 text-foreground no-underline" aria-label="Orça mais — página inicial">
             <span className="grid h-8 w-8 place-items-center rounded-lg bg-brand">
               <Plus className="h-5 w-5 text-ink" strokeWidth={3} />
             </span>
             <b className="text-lg font-semibold tracking-tight">Orça mais</b>
           </Link>
-          <nav className="flex w-full justify-between gap-0.5 sm:ml-auto sm:w-auto" aria-label="Menu principal">
+          <nav className="ml-auto hidden gap-0.5 sm:flex" aria-label="Menu principal">
             {MENU.map((m) => (
               <button
                 key={m.id}
                 type="button"
                 onClick={() => go(m.id)}
-                className={cn(
-                  "flex flex-1 flex-col items-center gap-0.5 rounded-lg px-1 py-1.5 text-[11px] font-medium sm:flex-none sm:flex-row sm:gap-1.5 sm:px-3 sm:py-2 sm:text-sm",
-                  view === m.id ? "bg-secondary text-foreground" : "text-steel-5 hover:bg-secondary hover:text-foreground",
-                )}
+                className={cn("flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-medium", view === m.id ? "bg-secondary text-foreground" : "text-steel-5 hover:bg-secondary hover:text-foreground")}
               >
                 <m.icon className="h-[18px] w-[18px]" />
-                <span>{m.label}</span>
+                {m.label}
               </button>
             ))}
-            <button type="button" onClick={() => setWelcome(true)} className="flex flex-1 flex-col items-center gap-0.5 rounded-lg px-1 py-1.5 text-[11px] font-medium text-steel-5 hover:bg-secondary hover:text-foreground sm:flex-none sm:flex-row sm:gap-1.5 sm:px-3 sm:py-2 sm:text-sm">
-              <CircleHelp className="h-[18px] w-[18px]" />
-              <span>Ajuda</span>
-            </button>
           </nav>
+          <button type="button" onClick={() => setWelcome(true)} className="ml-auto flex h-10 items-center gap-1.5 rounded-lg px-2.5 text-sm font-medium text-steel-5 hover:bg-secondary hover:text-foreground sm:ml-0">
+            <CircleHelp className="h-[18px] w-[18px]" />
+            Ajuda
+          </button>
         </div>
       </header>
 
-      <main className="mx-auto max-w-[760px] px-4 pb-2.5 pt-6">
+      {/* menu no celular: abas deslizantes */}
+      <nav className="no-scrollbar -mb-2 mt-3 flex gap-2 overflow-x-auto px-4 sm:hidden" aria-label="Menu principal">
+        {MENU.map((m) => (
+          <button
+            key={m.id}
+            type="button"
+            onClick={() => go(m.id)}
+            className={cn(
+              "flex h-10 shrink-0 items-center gap-1.5 rounded-full border px-4 text-sm font-medium",
+              view === m.id ? "border-ink bg-ink text-white" : "border-input bg-white text-ink-3",
+            )}
+          >
+            <m.icon className="h-4 w-4" />
+            {m.label}
+          </button>
+        ))}
+      </nav>
+
+      <main className="mx-auto max-w-[760px] px-4 pb-2.5 pt-5 sm:pt-6">
         {view === "novo" && (
           <>
-            <ol className="mb-7 flex" aria-label="Passos">
+            <ol className="mb-6 flex" aria-label="Passos">
               {STEPS.map((s, i) => {
                 const n = i + 1;
                 const cur = n === step;
@@ -159,16 +174,17 @@ function Builder() {
 
       {view === "novo" && (
         <div className="fixed inset-x-0 bottom-0 z-20 border-t border-border bg-white/95 backdrop-blur">
-          <div className="mx-auto flex max-w-[760px] items-center justify-between gap-3 px-4 py-3">
+          <div className="mx-auto flex max-w-[760px] items-center justify-between gap-3 px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3">
             <div>
               <small className="block text-xs text-steel-5">Total até agora</small>
-              <b className="text-xl font-semibold leading-none sm:text-2xl">{money(total)}</b>
+              <b className="whitespace-nowrap text-xl font-semibold leading-none sm:text-2xl">{money(total)}</b>
             </div>
             <div className="flex gap-2">
-              <Button variant="outline" className={cn(step === 1 && "invisible")} onClick={() => goStep(step - 1)}>
-                Voltar
+              <Button variant="outline" aria-label="Voltar" className={cn("w-11 px-0 sm:w-auto sm:px-4", step === 1 && "hidden")} onClick={() => goStep(step - 1)}>
+                <ChevronLeft className="h-5 w-5 sm:hidden" />
+                <span className="hidden sm:inline">Voltar</span>
               </Button>
-              <Button size="lg" onClick={next}>
+              <Button size="lg" className="px-5" onClick={next}>
                 {step === 3 ? "Ver orçamento" : step === 4 ? "Baixar PDF" : "Continuar"}
               </Button>
             </div>
