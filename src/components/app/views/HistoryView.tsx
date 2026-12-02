@@ -1,0 +1,120 @@
+import { useRef } from "react";
+import { toast } from "sonner";
+import { Button } from "@/components/ui/button";
+import { brDate, money, uid } from "@/lib/format";
+import { calc } from "@/lib/calc";
+import { exportPdf } from "@/lib/pdf";
+import { bumpCounter, useApp } from "@/state/AppState";
+import type { HistoryEntry } from "@/types";
+
+export function HistoryView({ onOpen }: { onOpen: () => void }) {
+  const { history, setHistory, replaceQuote, prices, setPrices, company, setCompany, nextNumber } = useApp();
+  const file = useRef<HTMLInputElement>(null);
+
+  const open = (h: HistoryEntry) => {
+    const { savedAt, total, ...q } = JSON.parse(JSON.stringify(h)) as HistoryEntry;
+    replaceQuote(q);
+    onOpen();
+  };
+  const dup = (h: HistoryEntry) => {
+    const c: HistoryEntry = JSON.parse(JSON.stringify(h));
+    c.id = uid();
+    c.num = nextNumber();
+    c.date = new Date().toISOString().slice(0, 10);
+    c.items.forEach((i) => (i.id = uid()));
+    c.savedAt = Date.now();
+    c.total = calc(c).total;
+    setHistory((x) => [c, ...x]);
+    bumpCounter(parseInt(c.num, 10));
+    toast.success("Cópia criada");
+  };
+  const del = (h: HistoryEntry) => {
+    if (!window.confirm("Apagar este orçamento? Não dá para desfazer.")) return;
+    setHistory((x) => x.filter((i) => i.id !== h.id));
+  };
+  const exportBackup = () => {
+    const blob = new Blob([JSON.stringify({ history, prices, company }, null, 2)], { type: "application/json" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "copia-orca-mais.json";
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  };
+  const importBackup = async (f: File) => {
+    try {
+      const d = JSON.parse(await f.text());
+      if (Array.isArray(d.history)) setHistory(d.history);
+      if (Array.isArray(d.prices)) setPrices(d.prices);
+      if (d.company) setCompany(d.company);
+      toast.success("Cópia recuperada");
+    } catch {
+      toast.error("Esse arquivo não é válido");
+    }
+  };
+
+  return (
+    <div className="animate-fade-up">
+      <div className="mb-3.5">
+        <h2 className="text-[26px] font-extrabold sm:text-[30px]">🗂️ Meus orçamentos</h2>
+        <p className="text-lg text-ink-3">Aqui ficam os orçamentos que você salvou neste aparelho.</p>
+      </div>
+      <section className="overflow-hidden rounded-2xl bg-white shadow-md">
+        <header className="flex flex-wrap items-center justify-between gap-2 bg-ink px-[18px] py-3 font-extrabold text-brand">
+          <span>Orçamentos salvos</span>
+          <span className="flex flex-wrap gap-2">
+            <Button size="sm" variant="outline" onClick={exportBackup}>
+              ⬇ Fazer cópia de segurança
+            </Button>
+            <Button size="sm" variant="outline" onClick={() => file.current?.click()}>
+              ⬆ Recuperar cópia
+            </Button>
+            <input
+              ref={file}
+              type="file"
+              accept=".json"
+              hidden
+              onChange={(e) => {
+                const f = e.target.files?.[0];
+                if (f) importBackup(f);
+                e.target.value = "";
+              }}
+            />
+          </span>
+        </header>
+        {history.length === 0 ? (
+          <div className="px-2 py-8 text-center text-steel-5">
+            <b className="mb-1 block text-xl text-foreground">Nenhum orçamento salvo ainda</b>
+            Quando você fizer um, ele aparece aqui.
+          </div>
+        ) : (
+          history.map((h) => (
+            <div key={h.id} className="flex flex-wrap items-center gap-3 border-b border-steel-2 px-[18px] py-3.5">
+              <span className="rounded-lg bg-ink px-3 py-1 font-extrabold text-brand">Nº {h.num}</span>
+              <div className="min-w-[180px] flex-1">
+                <b>{h.client?.name || "Cliente sem nome"}</b>
+                <small className="block text-steel-5">
+                  {brDate(h.date)} · {h.items.length} itens{h.obra?.addr ? " · " + h.obra.addr : ""}
+                </small>
+              </div>
+              <span className="text-xl font-extrabold">{money(h.total || 0)}</span>
+              <div className="flex flex-wrap gap-1.5">
+                <Button size="sm" onClick={() => open(h)}>
+                  Abrir
+                </Button>
+                <Button size="sm" variant="outline" onClick={() => exportPdf(h, company)}>
+                  📄 PDF
+                </Button>
+                <Button size="sm" variant="outline" onClick={() => dup(h)}>
+                  Copiar
+                </Button>
+                <Button size="sm" variant="danger" onClick={() => del(h)}>
+                  Apagar
+                </Button>
+              </div>
+            </div>
+          ))
+        )}
+      </section>
+    </div>
+  );
+}
