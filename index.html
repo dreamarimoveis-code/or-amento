@@ -3,279 +3,334 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Orça mais — Orçamento de obra fácil e grátis</title>
-<meta name="description" content="Orça mais: faça orçamentos de pedreiro em poucos minutos, com preços de referência e cálculo de material. Grátis, sem cadastro e sem login.">
+<title>Orça mais — Orçamento de obra pronto em minutos, grátis e sem cadastro</title>
+<meta name="description" content="Faça orçamento de pedreiro em minutos: calcula o material sozinho, gera PDF profissional e envia pelo WhatsApp. Grátis, sem login e sem cadastro.">
 <meta name="theme-color" content="#111111">
+<link rel="canonical" href="https://dreamarimoveis-code.github.io/or-amento/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Orça mais — Orçamento de obra pronto em minutos">
+<meta property="og:description" content="Calcula o material sozinho, gera PDF profissional e envia pelo WhatsApp. Grátis e sem cadastro.">
+<meta property="og:url" content="https://dreamarimoveis-code.github.io/or-amento/">
+<meta name="twitter:card" content="summary">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111'/%3E%3Cpath d='M32 14v36M14 32h36' stroke='%23ffc400' stroke-width='10' stroke-linecap='round'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="styles.css">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Orça mais","applicationCategory":"BusinessApplication","operatingSystem":"Web","inLanguage":"pt-BR","description":"Gerador de orçamento de obra para pedreiros, com cálculo de material e PDF.","offers":{"@type":"Offer","price":"0","priceCurrency":"BRL"}}
+</script>
+<style>
+:root{--y:#ffc400;--yd:#e0a800;--yl:#fff4c7;--k:#111;--g9:#1e1e1e;--g7:#3a3a3a;--g5:#6b6b6b;--g3:#c9c9c9;--g2:#e6e6e6;--g1:#f4f4f4;--green:#1faa59}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;font-size:19px;line-height:1.5;color:var(--k);background:#fff}
+a{color:inherit}
+img,svg{max-width:100%}
+:focus-visible{outline:3px solid var(--k);outline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.hazard{height:10px;background:repeating-linear-gradient(-45deg,var(--y) 0 16px,var(--k) 16px 32px)}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:50;background:var(--k)}
+.nav .wrap{display:flex;align-items:center;gap:16px;padding-top:10px;padding-bottom:10px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff}
+.logo i{width:44px;height:44px;border-radius:12px;background:var(--g9);border:2px solid var(--y);display:grid;place-items:center}
+.logo b{font-size:25px;line-height:1}.logo b em{font-style:normal;color:var(--y)}
+.links{margin-left:auto;display:flex;gap:22px;align-items:center}
+.links a.t{color:var(--g3);text-decoration:none;font-weight:700;font-size:16px}
+.links a.t:hover{color:var(--y)}
+
+/* botões */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--y);color:var(--k);font-weight:900;text-decoration:none;border-radius:14px;padding:14px 26px;min-height:54px;font-size:19px;box-shadow:0 4px 0 var(--yd);transition:transform .1s,box-shadow .1s;border:0;cursor:pointer}
+.btn:hover{filter:brightness(1.04)}.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--yd)}
+.btn.sm{min-height:44px;padding:8px 18px;font-size:16px;box-shadow:0 3px 0 var(--yd)}
+.btn.xl{min-height:68px;font-size:22px;padding:16px 34px;border-radius:16px}
+.btn.dark{background:var(--k);color:var(--y);box-shadow:0 4px 0 #000}
+
+/* hero */
+.hero{background:var(--k);color:#fff;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;right:-120px;top:-120px;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(255,196,0,.22),transparent 65%)}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center;padding-top:56px;padding-bottom:64px;position:relative}
+.pill{display:inline-block;background:rgba(255,196,0,.14);color:var(--y);border:1.5px solid var(--y);font-weight:800;font-size:14px;letter-spacing:.5px;text-transform:uppercase;padding:5px 14px;border-radius:99px;margin-bottom:18px}
+h1{font-size:clamp(34px,5.4vw,58px);line-height:1.05;margin:0 0 18px;letter-spacing:-.5px}
+h1 mark{background:none;color:var(--y);white-space:nowrap}
+.hero p.lead{font-size:clamp(19px,2.2vw,23px);color:#dcdcdc;margin:0 0 28px;max-width:34ch}
+.cta-row{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.cta-note{color:var(--g3);font-size:15px;margin-top:14px}
+.checks{display:flex;gap:10px 22px;flex-wrap:wrap;margin:26px 0 0;padding:0;list-style:none}
+.checks li{display:flex;gap:8px;align-items:center;font-weight:700;font-size:16px;color:#fff}
+.checks li::before{content:"✔";display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--y);color:var(--k);font-size:13px;font-weight:900}
+
+/* mock do orçamento */
+.mock{background:#fff;color:var(--k);border-radius:8px;box-shadow:0 30px 60px rgba(0,0,0,.5);transform:rotate(2.2deg);overflow:hidden;border-top:10px solid var(--y);max-width:440px;margin-left:auto;font-size:14px}
+.mock .mh{background:var(--k);color:#fff;padding:14px 16px;display:flex;justify-content:space-between;gap:10px;border-bottom:4px solid var(--y)}
+.mock .mh b{font-size:15px;display:block}.mock .mh small{color:var(--g3);font-size:12px}
+.mock .mh .r{text-align:right}.mock .mh .r b{color:var(--y);font-size:17px}
+.mock .mb{padding:14px 16px}
+.mock .cl{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.mock .k{font-size:10px;font-weight:800;color:var(--g5);text-transform:uppercase}
+.mock table{width:100%;border-collapse:collapse;margin-bottom:10px}
+.mock th{background:var(--g9);color:var(--y);font-size:10px;text-align:left;padding:6px;text-transform:uppercase}
+.mock td{padding:6px;border-bottom:1px solid var(--g2);font-size:13px}
+.mock tr.g td{background:var(--y);font-weight:800;font-size:10px;text-transform:uppercase}
+.mock .r{text-align:right}
+.mock .tot{background:var(--k);color:#fff;border-radius:8px;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;font-weight:800}
+.mock .tot b{color:var(--y);font-size:22px}
+.mock .pay{margin-top:10px;background:var(--g1);border-left:4px solid var(--y);padding:8px 12px;font-size:12px}
+.badge-float{position:absolute;background:var(--green);color:#fff;font-weight:900;padding:8px 14px;border-radius:99px;font-size:15px;box-shadow:0 6px 16px rgba(0,0,0,.35);transform:rotate(-4deg)}
+.mockbox{position:relative}
+.badge-float.a{left:-6px;bottom:38px}
+
+/* seções */
+section{padding:72px 0}
+.sec-k{display:inline-block;background:var(--k);color:var(--y);font-weight:900;font-size:13px;letter-spacing:.9px;text-transform:uppercase;padding:4px 12px;border-radius:99px;margin-bottom:12px}
+h2{font-size:clamp(28px,4vw,42px);line-height:1.1;margin:0 0 12px;letter-spacing:-.3px}
+.sub{font-size:21px;color:var(--g7);max-width:44ch;margin:0 0 38px}
+.center{text-align:center}.center .sub{margin-left:auto;margin-right:auto}
+.gray{background:var(--g1)}
+.dark-sec{background:var(--k);color:#fff}.dark-sec .sub{color:#d6d6d6}.dark-sec .sec-k{background:var(--y);color:var(--k)}
+
+/* passos */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;list-style:none;padding:0;margin:0;counter-reset:s}
+.steps li{background:#fff;border:3px solid var(--k);border-radius:18px;padding:22px 18px;box-shadow:0 5px 0 var(--k);position:relative}
+.steps .n{width:50px;height:50px;border-radius:50%;background:var(--y);border:3px solid var(--k);display:grid;place-items:center;font-weight:900;font-size:22px;margin-bottom:12px}
+.steps h3{font-size:22px;margin:0 0 6px}.steps p{margin:0;color:var(--g7);font-size:17px}
+
+/* recursos */
+.feats{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.feat{background:#fff;border-radius:18px;padding:24px;box-shadow:0 2px 10px rgba(0,0,0,.08);border-top:6px solid var(--y)}
+.feat .ic{font-size:38px;line-height:1;margin-bottom:10px}
+.feat h3{margin:0 0 6px;font-size:22px}.feat p{margin:0;color:var(--g7);font-size:17px}
+
+/* material */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center}
+.calc{background:var(--g9);border:2px solid var(--g7);border-radius:20px;padding:22px}
+.calc .q{display:flex;align-items:center;gap:12px;background:var(--k);border-radius:14px;padding:14px 16px;margin-bottom:14px}
+.calc .q span{font-size:15px;color:var(--g3)}.calc .q b{font-size:30px;color:var(--y);margin-left:auto}
+.calc .l{display:flex;justify-content:space-between;gap:10px;padding:10px 4px;border-bottom:1px dashed var(--g7);font-size:17px}
+.calc .l b{color:var(--y);white-space:nowrap}
+.calc .l.t{border:0;margin-top:6px;font-size:21px;font-weight:900;color:#fff}
+.calc .l.t b{font-size:26px}
+.calc small{display:block;color:var(--g3);font-size:13px;margin-top:10px}
+.bul{list-style:none;padding:0;margin:0 0 26px;display:grid;gap:14px}
+.bul li{display:flex;gap:14px;align-items:flex-start;font-size:20px}
+.bul li::before{content:"✔";flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--y);color:var(--k);font-size:15px;font-weight:900;margin-top:2px}
+
+/* para quem */
+.who{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.who span{background:#fff;border:3px solid var(--k);border-radius:99px;padding:10px 20px;font-weight:800;font-size:18px}
+
+/* faq */
+.faq{max-width:780px;margin:0 auto;display:grid;gap:12px}
+details{background:#fff;border:3px solid var(--k);border-radius:16px;padding:0;overflow:hidden}
+summary{cursor:pointer;font-weight:900;font-size:20px;padding:18px 22px;list-style:none;display:flex;justify-content:space-between;gap:14px;align-items:center;min-height:62px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";flex:none;width:34px;height:34px;border-radius:50%;background:var(--y);display:grid;place-items:center;font-size:24px;font-weight:900}
+details[open] summary::after{content:"−"}
+details p{margin:0;padding:0 22px 20px;color:var(--g7);font-size:18px}
+
+/* cta final */
+.final{background:var(--y);text-align:center}
+.final h2{font-size:clamp(30px,5vw,50px)}
+.final p{font-size:21px;margin:0 0 28px}
+.final .btn{background:var(--k);color:var(--y);box-shadow:0 5px 0 #000}
+
+footer{background:var(--k);color:var(--g3);padding:32px 0;font-size:15px;text-align:center}
+footer b{color:#fff}
+
+.rv{opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}.mock{transform:none}}
+
+@media (max-width:900px){
+  body{font-size:18px}
+  .hero .wrap{grid-template-columns:1fr;gap:36px;padding-top:36px;padding-bottom:48px}
+  .mock{margin:0 auto;transform:rotate(1.2deg)}
+  .steps{grid-template-columns:1fr 1fr}
+  .feats{grid-template-columns:1fr 1fr}
+  .split{grid-template-columns:1fr;gap:30px}
+  .links a.t{display:none}
+  section{padding:54px 0}
+}
+@media (max-width:560px){
+  .steps,.feats{grid-template-columns:1fr}
+  .btn.xl{width:100%}
+  .cta-row .btn{width:100%}
+  .logo small{display:none}
+  .badge-float.a{left:4px;bottom:10px}
+}
+</style>
 </head>
 <body>
 
-<header class="topbar">
-  <div class="topbar-in">
-    <a class="brand" href="#" data-go="novo" aria-label="Orça mais — início">
-      <span class="brand-mark"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#ffc400" stroke-width="4" stroke-linecap="round"><path d="M12 4v16M4 12h16"/></svg></span>
-      <span class="brand-txt"><b>Orça <em>mais</em></b><small>Orçamento de obra fácil e grátis</small></span>
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="#topo" aria-label="Orça mais">
+      <i><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#ffc400" stroke-width="4" stroke-linecap="round"><path d="M12 4v16M4 12h16"/></svg></i>
+      <b>Orça <em>mais</em></b>
     </a>
-    <nav class="menu" aria-label="Menu principal">
-      <button class="mbtn active" data-go="novo"><i>📋</i><span>Novo orçamento</span></button>
-      <button class="mbtn" data-go="historico"><i>🗂️</i><span>Meus orçamentos</span></button>
-      <button class="mbtn" data-go="precos"><i>💰</i><span>Preços</span></button>
-      <button class="mbtn" data-go="empresa"><i>👷</i><span>Meus dados</span></button>
-      <button class="mbtn" id="btn-help"><i>❓</i><span>Como usar</span></button>
+    <nav class="links" aria-label="Seções">
+      <a class="t" href="#como">Como funciona</a>
+      <a class="t" href="#recursos">Recursos</a>
+      <a class="t" href="#duvidas">Dúvidas</a>
+      <a class="btn sm" href="app.html">Fazer orçamento</a>
     </nav>
   </div>
   <div class="hazard"></div>
 </header>
 
-<main>
+<main id="topo">
 
-<!-- =============== NOVO ORÇAMENTO (4 PASSOS) =============== -->
-<section id="view-novo" class="view active">
-
-  <ol class="stepper" id="stepper" aria-label="Passos">
-    <li><button data-step="1"><b>1</b><span>Cliente</span></button></li>
-    <li><button data-step="2"><b>2</b><span>Serviços</span></button></li>
-    <li><button data-step="3"><b>3</b><span>Pagamento</span></button></li>
-    <li><button data-step="4"><b>4</b><span>Pronto!</span></button></li>
-  </ol>
-
-  <!-- PASSO 1 -->
-  <div class="step" id="step-1" data-speak="Passo 1. Quem é o cliente? Escreva o nome do cliente, o telefone e o endereço onde vai ser a obra. Depois toque em Continuar.">
-    <div class="step-head">
-      <div><span class="kicker">Passo 1 de 4</span><h2>Quem é o cliente?</h2><p class="lead">Escreva o nome de quem pediu o serviço e onde vai ser a obra.</p></div>
-      <button class="speak" data-speak-btn type="button">🔊 Ouvir</button>
+<!-- HERO -->
+<section class="hero" style="padding:0">
+  <div class="wrap">
+    <div>
+      <span class="pill">Feito para quem trabalha em obra</span>
+      <h1>Orçamento de obra pronto em <mark>poucos minutos.</mark></h1>
+      <p class="lead">Escolha o serviço, diga quantos m² e pronto: o <b>material é calculado sozinho</b> e o PDF sai bonito, pronto para mandar no WhatsApp.</p>
+      <div class="cta-row">
+        <a class="btn xl" href="app.html">👉 Fazer meu orçamento grátis</a>
+      </div>
+      <p class="cta-note">Não precisa de login, cadastro nem cartão.</p>
+      <ul class="checks">
+        <li>100% grátis</li><li>Sem login</li><li>Funciona no celular</li>
+      </ul>
     </div>
-    <div class="card"><div class="body fields">
-      <label class="f"><span>👤 Nome do cliente</span><input type="text" id="c-name" placeholder="Ex.: Maria da Silva" autocomplete="off"></label>
-      <label class="f"><span>📱 Telefone / WhatsApp do cliente</span><input type="tel" id="c-phone" inputmode="tel" placeholder="(00) 00000-0000"></label>
-      <label class="f"><span>📍 Onde vai ser a obra?</span><input type="text" id="o-addr" placeholder="Rua, número, bairro, cidade"></label>
-      <label class="f"><span>📝 Resumo do serviço <small>(opcional)</small></span><textarea id="o-desc" placeholder="Ex.: Fazer o muro da frente e rebocar a cozinha."></textarea></label>
-      <details class="more"><summary>➕ Mais dados do cliente <small>(CPF/CNPJ, e-mail — não é obrigatório)</small></summary>
-        <div class="fields" style="margin-top:12px">
-          <label class="f"><span>CPF ou CNPJ</span><input type="text" id="c-doc" inputmode="numeric"></label>
-          <label class="f"><span>E-mail</span><input type="email" id="c-email"></label>
+
+    <div class="mockbox" aria-hidden="true">
+      <div class="mock">
+        <div class="mh"><div><b>João Silva Reformas</b><small>(11) 91234-5678</small></div><div class="r"><b>ORÇAMENTO Nº 0001</b><small>Válido por 15 dias</small></div></div>
+        <div class="mb">
+          <div class="cl"><div><span class="k">Cliente</span><div><b>Maria da Silva</b></div></div><div><span class="k">Local da obra</span><div>Rua das Flores, 120</div></div></div>
+          <table>
+            <thead><tr><th>Descrição</th><th class="r">Qtd.</th><th class="r">Total</th></tr></thead>
+            <tbody>
+              <tr class="g"><td colspan="3">Mão de obra</td></tr>
+              <tr><td>Levantar parede</td><td class="r">20 m²</td><td class="r"><b>R$ 1.000,00</b></td></tr>
+              <tr><td>Assentar piso</td><td class="r">25 m²</td><td class="r"><b>R$ 1.500,00</b></td></tr>
+              <tr class="g"><td colspan="3">Materiais</td></tr>
+              <tr><td>Tijolo 8 furos</td><td class="r">550 un</td><td class="r"><b>R$ 467,50</b></td></tr>
+              <tr><td>Cimento 50 kg</td><td class="r">2 sacos</td><td class="r"><b>R$ 76,00</b></td></tr>
+            </tbody>
+          </table>
+          <div class="tot"><span>TOTAL</span><b>R$ 3.043,50</b></div>
+          <div class="pay"><b>Pagamento:</b> 50% de entrada e 50% ao final · <b>Garantia:</b> 90 dias</div>
         </div>
-      </details>
-    </div></div>
-    <div class="banner" id="company-banner" hidden>
-      <b>💡 Dica:</b> coloque o <u>seu nome e telefone</u> para aparecerem no PDF.
-      <button class="btn sm" data-go="empresa" type="button">Preencher meus dados</button>
+      </div>
+      <span class="badge-float a">📄 PDF pronto!</span>
     </div>
   </div>
-
-  <!-- PASSO 2 -->
-  <div class="step" id="step-2" data-speak="Passo 2. O que você vai fazer? Toque no serviço que você vai executar. Pode escolher vários. O aplicativo calcula o material sozinho. Depois toque em Continuar.">
-    <div class="step-head">
-      <div><span class="kicker">Passo 2 de 4</span><h2>O que você vai fazer?</h2><p class="lead">Toque no serviço. Pode escolher <b>vários</b>. O Orça mais já calcula o material pra você.</p></div>
-      <button class="speak" data-speak-btn type="button">🔊 Ouvir</button>
-    </div>
-
-    <div class="svc-grid" id="svc-grid"></div>
-
-    <div class="more-actions">
-      <button class="btn ghost big2" id="btn-catalog" type="button">🔎 Outro serviço ou material (lista completa)</button>
-      <button class="btn ghost big2" id="btn-custom" type="button">✏️ Item que não está na lista</button>
-    </div>
-
-    <div class="card">
-      <header>🧾 Itens do orçamento <span class="sub" id="items-count"></span></header>
-      <div class="body" id="items-box"></div>
-    </div>
-  </div>
-
-  <!-- PASSO 3 -->
-  <div class="step" id="step-3" data-speak="Passo 3. Pagamento. Escolha como o cliente vai pagar, o prazo da obra e a garantia. Se quiser, coloque o seu lucro. Depois toque em Continuar.">
-    <div class="step-head">
-      <div><span class="kicker">Passo 3 de 4</span><h2>Como vai ser o pagamento?</h2><p class="lead">Escolha uma opção. Se não souber, deixe como está.</p></div>
-      <button class="speak" data-speak-btn type="button">🔊 Ouvir</button>
-    </div>
-
-    <div class="card"><header>💵 Forma de pagamento</header><div class="body">
-      <div class="opt-grid" id="pay-presets">
-        <button type="button" class="opt" data-e="0" data-p="1"><b>À vista</b><small>Paga tudo no fim</small></button>
-        <button type="button" class="opt" data-e="50" data-p="1"><b>50% de entrada</b><small>e 50% quando acabar</small></button>
-        <button type="button" class="opt" data-e="30" data-p="3"><b>30% de entrada</b><small>e o resto em 3 vezes</small></button>
-        <button type="button" class="opt" data-e="custom" data-p="custom"><b>Outro jeito</b><small>Eu escolho abaixo</small></button>
-      </div>
-      <div class="fields two" id="pay-custom" style="margin-top:14px">
-        <label class="f"><span>Entrada (%)</span><input type="number" id="q-entrada" inputmode="decimal" min="0" max="100"></label>
-        <label class="f"><span>Resto em quantas vezes?</span><input type="number" id="q-parcelas" inputmode="numeric" min="1"></label>
-      </div>
-      <label class="f" style="margin-top:14px"><span>Formas aceitas</span><input type="text" id="q-pagto" placeholder="PIX, dinheiro, transferência..."></label>
-    </div></div>
-
-    <div class="card"><header>⏱️ Prazo da obra</header><div class="body">
-      <div class="chips" data-target="q-prazo" data-mode="set">
-        <button type="button" class="chip">1 dia</button><button type="button" class="chip">3 dias</button><button type="button" class="chip">1 semana</button>
-        <button type="button" class="chip">15 dias</button><button type="button" class="chip">30 dias</button><button type="button" class="chip">A combinar</button>
-      </div>
-      <label class="f" style="margin-top:12px"><span>Ou escreva aqui</span><input type="text" id="q-prazo" placeholder="Ex.: 10 dias úteis"></label>
-    </div></div>
-
-    <div class="card"><header>🛡️ Garantia do serviço</header><div class="body">
-      <div class="chips" data-target="q-garantia" data-mode="set">
-        <button type="button" class="chip">30 dias</button><button type="button" class="chip">90 dias</button><button type="button" class="chip">6 meses</button><button type="button" class="chip">1 ano</button>
-      </div>
-      <label class="f" style="margin-top:12px"><span>Ou escreva aqui</span><input type="text" id="q-garantia" placeholder="Ex.: 90 dias contra defeito do serviço"></label>
-    </div></div>
-
-    <div class="card"><header>📌 Avisos para o cliente <span class="sub">toque para adicionar</span></header><div class="body">
-      <div class="chips" id="obs-chips"></div>
-      <label class="f" style="margin-top:12px"><span>Avisos que vão no PDF</span><textarea id="q-obs" placeholder="Escreva outros avisos aqui..."></textarea></label>
-    </div></div>
-
-    <div class="card"><header>⚙️ Ajustes do valor <span class="sub">opcional</span></header><div class="body fields two">
-      <label class="f"><span>📈 Lucro e despesas extras (%) <button type="button" class="qm" data-tip="Um valor a mais em cima do total para cobrir gasolina, ferramenta, imprevistos e o seu lucro. Ex.: 10 coloca 10% a mais.">?</button></span><input type="number" id="q-bdi" inputmode="decimal" min="0" step="0.5"></label>
-      <label class="f"><span>🏷️ Desconto <button type="button" class="qm" data-tip="Quanto você vai abater do total. Escolha se é em porcentagem (%) ou em reais (R$).">?</button></span>
-        <div class="inline"><input type="number" id="q-disc" inputmode="decimal" min="0" step="0.01"><select id="q-disc-type"><option value="pct">%</option><option value="val">R$</option></select></div></label>
-      <label class="f"><span>📅 Validade do orçamento (dias) <button type="button" class="qm" data-tip="Por quantos dias esse preço vale. Depois disso o preço dos materiais pode mudar.">?</button></span><input type="number" id="q-validity" inputmode="numeric" min="1"></label>
-      <label class="f"><span>🔢 Número do orçamento</span><input type="text" id="q-num"></label>
-      <label class="f"><span>📆 Data</span><input type="date" id="q-date"></label>
-    </div></div>
-  </div>
-
-  <!-- PASSO 4 -->
-  <div class="step" id="step-4" data-speak="Passo 4. Pronto! Seu orçamento está pronto. Confira o valor e toque no botão amarelo para baixar o PDF. Você também pode enviar pelo WhatsApp.">
-    <div class="step-head">
-      <div><span class="kicker">Passo 4 de 4</span><h2>Pronto! 🎉</h2><p class="lead">Confira os dados. Depois baixe o PDF ou mande pelo WhatsApp.</p></div>
-      <button class="speak" data-speak-btn type="button">🔊 Ouvir</button>
-    </div>
-    <div class="final-actions">
-      <button class="btn primary mega" id="btn-pdf" type="button">📄 Baixar PDF</button>
-      <button class="btn wa mega" id="btn-wa" type="button">💬 Enviar pelo WhatsApp</button>
-    </div>
-    <div class="paper" id="paper"></div>
-    <div class="final-actions small">
-      <button class="btn dark" id="btn-save" type="button">💾 Salvar em “Meus orçamentos”</button>
-      <button class="btn ghost" id="btn-new" type="button">✨ Fazer outro orçamento</button>
-    </div>
-  </div>
-
+  <div class="hazard"></div>
 </section>
 
-<!-- =============== MEUS ORÇAMENTOS =============== -->
-<section id="view-historico" class="view">
-  <div class="page-title"><h2>🗂️ Meus orçamentos</h2><p class="lead">Aqui ficam os orçamentos que você salvou neste aparelho.</p></div>
-  <div class="card">
-    <header>Orçamentos salvos
-      <span class="hbtns"><button class="btn sm ghost" id="h-export" type="button">⬇ Fazer cópia de segurança</button>
-      <button class="btn sm ghost" id="h-import" type="button">⬆ Recuperar cópia</button><input type="file" id="h-file" accept=".json" hidden></span>
-    </header>
-    <div id="h-list"></div>
+<!-- COMO FUNCIONA -->
+<section id="como" class="gray">
+  <div class="wrap center">
+    <span class="sec-k">Como funciona</span>
+    <h2>Quatro passos. Sem complicação.</h2>
+    <p class="sub">Se você sabe usar o WhatsApp, sabe usar o Orça mais.</p>
+    <ol class="steps" style="text-align:left">
+      <li class="rv"><div class="n">1</div><h3>Cliente</h3><p>Escreva o nome do cliente e onde vai ser a obra.</p></li>
+      <li class="rv"><div class="n">2</div><h3>Serviços</h3><p>Toque no que vai fazer: parede, reboco, piso, laje… e diga quantos m².</p></li>
+      <li class="rv"><div class="n">3</div><h3>Pagamento</h3><p>Escolha entrada, parcelas, prazo e garantia com um toque.</p></li>
+      <li class="rv"><div class="n">4</div><h3>Pronto!</h3><p>Baixe o PDF ou mande direto pelo WhatsApp do cliente.</p></li>
+    </ol>
+    <p style="margin:38px 0 0"><a class="btn xl" href="app.html">Começar agora</a></p>
   </div>
 </section>
 
-<!-- =============== PREÇOS =============== -->
-<section id="view-precos" class="view">
-  <div class="page-title"><h2>💰 Tabela de preços</h2><p class="lead">Preços <b>médios</b> de referência. Mude para os preços da sua cidade — fica salvo.</p></div>
-  <div class="card"><div class="body">
-    <div class="tip">Cada item tem 3 preços: <b>Mais barato</b>, <b>Normal</b> (médio) e <b>Mais caro</b>. No orçamento você escolhe qual usar. Os valores são estimativas e variam por cidade e fornecedor.</div>
-    <div class="toolbar">
-      <input type="search" id="pr-search" class="grow" placeholder="🔎 Procurar (ex.: cimento, reboco, piso)">
-      <button class="btn primary" id="pr-add" type="button">+ Novo item</button>
-      <button class="btn ghost" id="pr-reset" type="button">Voltar ao padrão</button>
+<!-- CÁLCULO DE MATERIAL -->
+<section class="dark-sec">
+  <div class="wrap split">
+    <div>
+      <span class="sec-k">Adeus conta de cabeça</span>
+      <h2>O material é calculado sozinho.</h2>
+      <p class="sub" style="margin-bottom:24px">Você só diz os m². O Orça mais calcula o que precisa comprar, já com a perda de obra.</p>
+      <ul class="bul">
+        <li>Tijolo, cimento, areia, cal, argamassa e rejunte</li>
+        <li>Não sabe os m²? Digite largura e altura que ele calcula</li>
+        <li>Escolha quem compra o material: você ou o cliente</li>
+      </ul>
+      <a class="btn" href="app.html">Experimentar agora</a>
     </div>
-    <div class="chips" id="pr-chips" style="margin-bottom:14px">
-      <button class="chip active" data-cat="" type="button">Todos</button><button class="chip" data-cat="mo" type="button">Mão de obra</button>
-      <button class="chip" data-cat="mat" type="button">Materiais</button><button class="chip" data-cat="out" type="button">Equipamentos</button>
+    <div class="calc rv" aria-label="Exemplo de cálculo">
+      <div class="q"><span>🧱 Levantar parede</span><b>20 m²</b></div>
+      <div class="l"><span>Tijolo cerâmico</span><b>550 un</b></div>
+      <div class="l"><span>Cimento 50 kg</span><b>2 sacos</b></div>
+      <div class="l"><span>Areia média</span><b>0,44 m³</b></div>
+      <div class="l"><span>Cal hidratada</span><b>2 sacos</b></div>
+      <div class="l t"><span>Material estimado</span><b>R$ 649,50</b></div>
+      <small>Exemplo com preços médios de referência. Ajuste à sua região.</small>
     </div>
-    <div class="table-wrap"><table class="t">
-      <thead><tr><th>Tipo</th><th>Nome</th><th>Unidade</th><th>Mais barato</th><th>Normal</th><th>Mais caro</th><th></th></tr></thead>
-      <tbody id="pr-body"></tbody></table></div>
-    <p class="muted" id="pr-count"></p>
-  </div></div>
+  </div>
 </section>
 
-<!-- =============== MEUS DADOS =============== -->
-<section id="view-empresa" class="view">
-  <div class="page-title"><h2>👷 Meus dados</h2><p class="lead">Seu nome e telefone aparecem no alto do PDF. Preencha uma vez só.</p></div>
-  <div class="card"><div class="body fields">
-    <div class="logo-row">
-      <div class="logo-prev" id="logo-prev">Sem logo</div>
-      <div class="stack"><label class="btn ghost sm" style="cursor:pointer">🖼️ Escolher logo (opcional)<input type="file" id="e-logo" accept="image/png,image/jpeg" hidden></label>
-      <button class="btn danger sm" id="e-logo-rm" type="button">Tirar logo</button></div>
+<!-- RECURSOS -->
+<section id="recursos">
+  <div class="wrap center">
+    <span class="sec-k">Tudo que você precisa</span>
+    <h2>Feito para ser fácil de verdade.</h2>
+    <p class="sub">Letras grandes, botões grandes e linguagem simples. Para qualquer pessoa usar.</p>
+    <div class="feats" style="text-align:left">
+      <article class="feat rv"><div class="ic">📄</div><h3>PDF profissional</h3><p>Folha A4 com seu nome, telefone, itens, total, prazo, garantia e espaço para assinatura.</p></article>
+      <article class="feat rv"><div class="ic">💬</div><h3>Envio pelo WhatsApp</h3><p>Um toque e o orçamento vai pronto na conversa com o cliente.</p></article>
+      <article class="feat rv"><div class="ic">💰</div><h3>Preços de referência</h3><p>Tabela com mínimo, médio e máximo de mão de obra e materiais. Edite para a sua cidade.</p></article>
+      <article class="feat rv"><div class="ic">🔊</div><h3>Ouvir as instruções</h3><p>Cada passo tem um botão que lê em voz alta. Ótimo para quem lê pouco.</p></article>
+      <article class="feat rv"><div class="ic">🗂️</div><h3>Seus orçamentos salvos</h3><p>Guarde, abra de novo, copie ou apague. Faça cópia de segurança quando quiser.</p></article>
+      <article class="feat rv"><div class="ic">📱</div><h3>Funciona no celular</h3><p>Abra no navegador do celular ou do computador. Não precisa instalar nada.</p></article>
     </div>
-    <label class="f"><span>👷 Seu nome ou nome da empresa</span><input type="text" id="e-name" placeholder="Ex.: João Silva — Construções e Reformas"></label>
-    <label class="f"><span>📱 Telefone / WhatsApp</span><input type="tel" id="e-phone" inputmode="tel"></label>
-    <label class="f"><span>🪪 CPF ou CNPJ <small>(opcional)</small></span><input type="text" id="e-doc"></label>
-    <label class="f"><span>✉️ E-mail <small>(opcional)</small></span><input type="email" id="e-email"></label>
-    <label class="f"><span>📍 Cidade / endereço <small>(opcional)</small></span><input type="text" id="e-addr"></label>
-    <label class="f"><span>💬 Frase no rodapé do PDF <small>(opcional)</small></span><input type="text" id="e-foot" placeholder="Ex.: Obrigado pela preferência!"></label>
-    <p class="muted">✔ Salvo automaticamente neste aparelho.</p>
-  </div></div>
+  </div>
+</section>
+
+<!-- PARA QUEM -->
+<section class="gray">
+  <div class="wrap center">
+    <span class="sec-k">Para quem é</span>
+    <h2>Se trabalha em obra, é pra você.</h2>
+    <p class="sub">Chega de orçamento no caderno ou mensagem solta. Passe mais confiança e feche mais serviços.</p>
+    <div class="who">
+      <span>🧱 Pedreiro</span><span>👷 Mestre de obras</span><span>🛠️ Reformas</span><span>🚿 Azulejista</span><span>🎨 Pintor</span><span>🏗️ Pequenas construtoras</span>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="duvidas">
+  <div class="wrap center">
+    <span class="sec-k">Dúvidas</span>
+    <h2>Perguntas frequentes</h2>
+    <p class="sub">Respostas rápidas e sem enrolação.</p>
+    <div class="faq" style="text-align:left">
+      <details><summary>Precisa pagar ou fazer cadastro?</summary><p>Não. O Orça mais é grátis e não pede login, e-mail nem cartão. É só abrir e usar.</p></details>
+      <details><summary>Onde ficam salvos os meus orçamentos?</summary><p>Ficam só no seu aparelho, dentro do navegador. Nada é enviado para nenhum servidor. Por isso, use a opção “Fazer cópia de segurança” em Meus orçamentos de vez em quando.</p></details>
+      <details><summary>Os preços estão certos?</summary><p>São preços médios de referência, que variam por cidade, época e fornecedor. Eles servem de ponto de partida. Ajuste na aba Preços para a realidade da sua região.</p></details>
+      <details><summary>O cálculo de material é exato?</summary><p>É uma estimativa média com 10% de perda. Cada obra é diferente, então confira com a sua experiência antes de fechar o valor.</p></details>
+      <details><summary>Funciona no celular?</summary><p>Sim. A página foi feita pensando no celular, com botões grandes e fáceis de tocar.</p></details>
+      <details><summary>Precisa de internet?</summary><p>Sim, para abrir a página e gerar o PDF. Os dados que você preenche continuam guardados no aparelho.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section class="final">
+  <div class="wrap">
+    <h2>Seu próximo orçamento pode estar pronto em 5 minutos.</h2>
+    <p>Grátis, sem login e sem complicação.</p>
+    <a class="btn xl" href="app.html">👉 Fazer meu orçamento agora</a>
+  </div>
 </section>
 
 </main>
 
-<!-- barra fixa embaixo -->
-<div class="bottombar" id="bottombar">
-  <div class="bb-in">
-    <div class="bb-total"><small>Total até agora</small><b id="bb-total">R$ 0,00</b></div>
-    <div class="bb-btns">
-      <button class="btn ghost bb" id="btn-back" type="button">← Voltar</button>
-      <button class="btn primary bb" id="btn-next" type="button">Continuar →</button>
-    </div>
-  </div>
-</div>
-
-<footer class="pg">
-  <b>Orça mais</b> — grátis, sem login e sem cadastro. Seus dados ficam só neste aparelho.<br>
-  Os preços são médias de referência e não substituem a cotação da sua região.
+<footer>
+  <div class="wrap"><b>Orça mais</b> — orçamento de obra fácil e grátis.<br>
+  Os preços são médias de referência e não substituem a cotação da sua região.</div>
 </footer>
 
-<!-- =============== JANELAS =============== -->
-<dialog id="dlg-service" aria-labelledby="ds-title"></dialog>
-
-<dialog id="dlg-catalog" aria-labelledby="dc-title">
-  <form method="dialog" class="dlg-head"><h3 id="dc-title">🔎 Lista completa</h3><button class="x" aria-label="Fechar">✕</button></form>
-  <div class="dlg-body">
-    <input type="search" id="pk-search" placeholder="Digite para procurar (ex.: cimento, areia, reboco)" autocomplete="off">
-    <div id="pk-list"></div>
-  </div>
-</dialog>
-
-<dialog id="dlg-welcome" aria-labelledby="dw-title">
-  <div class="dlg-head dark"><h3 id="dw-title">👋 Bem-vindo ao <b>Orça mais</b></h3></div>
-  <div class="dlg-body">
-    <p class="lead" style="margin-top:0">Faça um orçamento de obra em poucos minutos. <b>É grátis</b> e <b>não precisa de login</b>.</p>
-    <ol class="how">
-      <li><b>1</b><span>Diga quem é o cliente e onde é a obra.</span></li>
-      <li><b>2</b><span>Toque nos serviços. O material é calculado sozinho.</span></li>
-      <li><b>3</b><span>Escolha o pagamento e o prazo.</span></li>
-      <li><b>4</b><span>Baixe o PDF ou mande pelo WhatsApp.</span></li>
-    </ol>
-    <p class="muted">🔊 Em cada passo tem o botão <b>Ouvir</b> que lê as instruções em voz alta.</p>
-    <div class="dlg-foot col">
-      <button class="btn primary mega" id="w-start" type="button">Começar meu orçamento</button>
-      <button class="btn ghost" id="w-example" type="button">Ver um exemplo pronto</button>
-    </div>
-  </div>
-</dialog>
-
-<dialog id="dlg-custom" aria-labelledby="dcu-title">
-  <form method="dialog" class="dlg-head"><h3 id="dcu-title">✏️ Item que não está na lista</h3><button class="x" aria-label="Fechar">✕</button></form>
-  <div class="dlg-body fields">
-    <label class="f"><span>Nome do serviço ou material</span><input type="text" id="cu-nome" placeholder="Ex.: Instalar portão"></label>
-    <div class="fields two">
-      <label class="f"><span>Quantidade</span><input type="number" id="cu-qty" inputmode="decimal" value="1" min="0" step="any"></label>
-      <label class="f"><span>Unidade</span><input type="text" id="cu-un" value="un" placeholder="un, m², dia..."></label>
-    </div>
-    <label class="f"><span>Preço de cada (R$)</span><input type="number" id="cu-price" inputmode="decimal" min="0" step="0.01"></label>
-    <div class="opt-grid two">
-      <button type="button" class="opt on" data-cat="mo"><b>Mão de obra</b><small>Meu trabalho</small></button>
-      <button type="button" class="opt" data-cat="mat"><b>Material</b><small>Coisas que compro</small></button>
-    </div>
-    <div class="dlg-foot"><button class="btn primary mega" id="cu-add" type="button">Adicionar ao orçamento</button></div>
-  </div>
-</dialog>
-
-<div id="tip-pop" role="tooltip" hidden></div>
-<div id="toast" role="status" aria-live="polite"></div>
-
-<script src="data.js"></script>
-<script src="app.js"></script>
+<script>
+(function(){
+  var els=[].slice.call(document.querySelectorAll('.rv'));
+  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return;}
+  var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target);}})},{threshold:.12});
+  els.forEach(function(e,i){e.style.transitionDelay=((i%4)*80)+'ms';io.observe(e)});
+})();
+</script>
 </body>
 </html>
