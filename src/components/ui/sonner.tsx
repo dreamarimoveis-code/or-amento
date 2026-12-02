@@ -8,7 +8,7 @@ const Toaster = ({ ...props }: ToasterProps) => (
     duration={3200}
     toastOptions={{
       classNames: {
-        toast: "!border-[3px] !border-brand !bg-ink !text-brand !font-extrabold !text-base !rounded-xl",
+        toast: "!border-0 !bg-ink !text-white !font-medium !text-[15px] !rounded-xl !shadow-pop",
         description: "!text-steel-3",
       },
     }}

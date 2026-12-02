@@ -35,7 +35,7 @@ function Inner({ onClose, onAdd }: { onClose: () => void; onAdd: (items: Omit<It
   return (
     <>
       <DialogHeader>
-        <DialogTitle>✏️ Item que não está na lista</DialogTitle>
+        <DialogTitle>Item que não está na lista</DialogTitle>
       </DialogHeader>
       <DialogDescription>Crie um serviço ou material com o seu próprio preço.</DialogDescription>
       <DialogBody className="grid gap-4">

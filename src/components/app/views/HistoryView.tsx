@@ -55,18 +55,18 @@ export function HistoryView({ onOpen }: { onOpen: () => void }) {
   return (
     <div className="animate-fade-up">
       <div className="mb-3.5">
-        <h2 className="text-[26px] font-extrabold sm:text-[30px]">🗂️ Meus orçamentos</h2>
-        <p className="text-lg text-ink-3">Aqui ficam os orçamentos que você salvou neste aparelho.</p>
+        <h2 className="text-[26px] font-semibold tracking-tight sm:text-[30px]">Meus orçamentos</h2>
+        <p className="text-base text-steel-5">Aqui ficam os orçamentos que você salvou neste aparelho.</p>
       </div>
-      <section className="overflow-hidden rounded-2xl bg-white shadow-md">
-        <header className="flex flex-wrap items-center justify-between gap-2 bg-ink px-[18px] py-3 font-extrabold text-brand">
+      <section className="overflow-hidden rounded-2xl border border-border bg-white shadow-soft">
+        <header className="flex flex-wrap items-center justify-between gap-2 border-b border-border px-5 py-3 font-semibold">
           <span>Orçamentos salvos</span>
           <span className="flex flex-wrap gap-2">
             <Button size="sm" variant="outline" onClick={exportBackup}>
-              ⬇ Fazer cópia de segurança
+              Fazer cópia de segurança
             </Button>
             <Button size="sm" variant="outline" onClick={() => file.current?.click()}>
-              ⬆ Recuperar cópia
+              Recuperar cópia
             </Button>
             <input
               ref={file}
@@ -83,26 +83,26 @@ export function HistoryView({ onOpen }: { onOpen: () => void }) {
         </header>
         {history.length === 0 ? (
           <div className="px-2 py-8 text-center text-steel-5">
-            <b className="mb-1 block text-xl text-foreground">Nenhum orçamento salvo ainda</b>
+            <b className="mb-1 block text-base font-medium text-foreground">Nenhum orçamento salvo ainda</b>
             Quando você fizer um, ele aparece aqui.
           </div>
         ) : (
           history.map((h) => (
-            <div key={h.id} className="flex flex-wrap items-center gap-3 border-b border-steel-2 px-[18px] py-3.5">
-              <span className="rounded-lg bg-ink px-3 py-1 font-extrabold text-brand">Nº {h.num}</span>
+            <div key={h.id} className="flex flex-wrap items-center gap-3 border-b border-border px-5 py-3.5 last:border-0">
+              <span className="rounded-md bg-steel-1 px-2.5 py-1 text-sm font-medium text-ink-3">Nº {h.num}</span>
               <div className="min-w-[180px] flex-1">
                 <b>{h.client?.name || "Cliente sem nome"}</b>
                 <small className="block text-steel-5">
                   {brDate(h.date)} · {h.items.length} itens{h.obra?.addr ? " · " + h.obra.addr : ""}
                 </small>
               </div>
-              <span className="text-xl font-extrabold">{money(h.total || 0)}</span>
+              <span className="text-lg font-semibold">{money(h.total || 0)}</span>
               <div className="flex flex-wrap gap-1.5">
                 <Button size="sm" onClick={() => open(h)}>
                   Abrir
                 </Button>
                 <Button size="sm" variant="outline" onClick={() => exportPdf(h, company)}>
-                  📄 PDF
+                  PDF
                 </Button>
                 <Button size="sm" variant="outline" onClick={() => dup(h)}>
                   Copiar

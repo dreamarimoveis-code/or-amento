@@ -62,22 +62,22 @@ function Inner({ svc, onClose, onAdd }: { svc: Service; onClose: () => void; onA
       <DialogDescription>Informe a quantidade para calcular o valor do serviço.</DialogDescription>
       <DialogBody>
         <div className="mb-5">
-          <span className="mb-2 block text-[19px] font-black">{isDia ? "1. Quantos dias de trabalho?" : "1. Quantos m² (metros quadrados)?"}</span>
+          <span className="mb-2 block text-base font-semibold">{isDia ? "1. Quantos dias de trabalho?" : "1. Quantos m² (metros quadrados)?"}</span>
           <div className="flex items-center gap-2">
-            <button type="button" aria-label="Menos" onClick={() => setQty(String(Math.max(0, num(qty) - 1)))} className="h-16 w-16 rounded-2xl border-[3px] border-ink bg-brand text-4xl font-black leading-none">
+            <button type="button" aria-label="Menos" onClick={() => setQty(String(Math.max(0, num(qty) - 1)))} className="h-14 w-14 shrink-0 rounded-xl border border-input bg-white text-3xl leading-none hover:bg-secondary">
               −
             </button>
-            <Input type="number" inputMode="decimal" min={0} step="any" value={qty} onChange={(e) => setQty(e.target.value)} placeholder="0" className="min-h-16 text-center text-3xl font-black" />
-            <button type="button" aria-label="Mais" onClick={() => setQty(String(num(qty) + 1))} className="h-16 w-16 rounded-2xl border-[3px] border-ink bg-brand text-4xl font-black leading-none">
+            <Input type="number" inputMode="decimal" min={0} step="any" value={qty} onChange={(e) => setQty(e.target.value)} placeholder="0" className="min-h-14 text-center text-2xl font-semibold" />
+            <button type="button" aria-label="Mais" onClick={() => setQty(String(num(qty) + 1))} className="h-14 w-14 shrink-0 rounded-xl border border-input bg-white text-3xl leading-none hover:bg-secondary">
               +
             </button>
-            <span className="min-w-11 text-[22px] font-extrabold">{svc.un}</span>
+            <span className="min-w-10 text-lg font-medium text-steel-5">{svc.un}</span>
           </div>
 
           {!isDia && (
             <>
               <div className="mt-2.5">
-                <Chip onClick={() => setCalcOpen((o) => !o)}>📏 Não sei os m² — calcular</Chip>
+                <Chip onClick={() => setCalcOpen((o) => !o)}>Não sei os m² — calcular</Chip>
               </div>
               {calcOpen && (
                 <div className="mt-2.5 rounded-xl bg-steel-1 p-3.5">
@@ -90,7 +90,7 @@ function Inner({ svc, onClose, onAdd }: { svc: Service; onClose: () => void; onA
                       <Input type="number" inputMode="decimal" step="any" value={h} onChange={(e) => setH(e.target.value)} />
                     </Field>
                   </div>
-                  <div className="mt-2.5 font-extrabold">{area > 0 ? `${fmtQty(w)} × ${fmtQty(h)} = ${fmtQty(r2(area))} m²` : ""}</div>
+                  <div className="mt-2.5 font-semibold">{area > 0 ? `${fmtQty(w)} × ${fmtQty(h)} = ${fmtQty(r2(area))} m²` : ""}</div>
                   <Button
                     variant="dark"
                     size="sm"
@@ -112,7 +112,7 @@ function Inner({ svc, onClose, onAdd }: { svc: Service; onClose: () => void; onA
 
         {hasMats && (
           <div className="mb-5">
-            <span className="mb-2 block text-[19px] font-black">2. Quem vai comprar o material?</span>
+            <span className="mb-2 block text-base font-semibold">2. Quem vai comprar o material?</span>
             <div className="grid grid-cols-2 gap-2.5">
               <Opt on={buy} onClick={() => setBuy(true)} title="Eu compro" small="Entra no orçamento" />
               <Opt on={!buy} onClick={() => setBuy(false)} title="O cliente compra" small="Só cobro meu trabalho" />
@@ -121,7 +121,7 @@ function Inner({ svc, onClose, onAdd }: { svc: Service; onClose: () => void; onA
         )}
 
         <div className="mb-5">
-          <span className="mb-2 block text-[19px] font-black">{hasMats ? "3" : "2"}. Qual preço usar?</span>
+          <span className="mb-2 block text-base font-semibold">{hasMats ? "3" : "2"}. Qual preço usar?</span>
           <div className="flex flex-wrap gap-2">
             {(["min", "med", "max"] as Tier[]).map((t) => (
               <Chip key={t} on={tier === t} onClick={() => setTier(t)}>
@@ -132,12 +132,12 @@ function Inner({ svc, onClose, onAdd }: { svc: Service; onClose: () => void; onA
           <small className="text-steel-5">“Normal” é o preço médio. Você pode mudar depois.</small>
         </div>
 
-        <div className="rounded-2xl border-[3px] border-brand bg-brand-light p-3.5 text-base">
+        <div className="rounded-xl bg-steel-1 p-4 text-[15px]">
           {q <= 0 ? (
             <>Escreva {isDia ? "quantos dias" : "quantos m²"} acima para ver o valor.</>
           ) : (
             <>
-              <div className="mt-1 text-[13px] font-black uppercase">👷 Seu trabalho</div>
+              <div className="text-xs font-semibold uppercase tracking-wide text-steel-5">Seu trabalho</div>
               {mo.map((i, n) => (
                 <div key={n} className="flex justify-between gap-2.5 py-0.5">
                   <span>
@@ -148,7 +148,7 @@ function Inner({ svc, onClose, onAdd }: { svc: Service; onClose: () => void; onA
               ))}
               {mat.length > 0 && (
                 <>
-                  <div className="mt-2 text-[13px] font-black uppercase">🧱 Material que precisa comprar</div>
+                  <div className="mt-3 text-xs font-semibold uppercase tracking-wide text-steel-5">Material que precisa comprar</div>
                   {mat.map((i, n) => (
                     <div key={n} className="flex justify-between gap-2.5 py-0.5">
                       <span>
@@ -159,7 +159,7 @@ function Inner({ svc, onClose, onAdd }: { svc: Service; onClose: () => void; onA
                   ))}
                 </>
               )}
-              <div className="mt-2 flex justify-between border-t-2 border-ink pt-2 text-xl font-black">
+              <div className="mt-3 flex justify-between border-t border-border pt-3 text-lg font-semibold">
                 <span>Total</span>
                 <span>{money(sum(items))}</span>
               </div>
@@ -169,7 +169,7 @@ function Inner({ svc, onClose, onAdd }: { svc: Service; onClose: () => void; onA
 
         <div className="mt-5 grid gap-2.5">
           <Button size="xl" disabled={!(q > 0)} onClick={add}>
-            ✔ Adicionar ao orçamento
+            Adicionar ao orçamento
           </Button>
           <Button variant="outline" onClick={onClose}>
             Cancelar

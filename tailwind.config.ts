@@ -23,10 +23,11 @@ export default {
         popover: { DEFAULT: "hsl(var(--popover))", foreground: "hsl(var(--popover-foreground))" },
         card: { DEFAULT: "hsl(var(--card))", foreground: "hsl(var(--card-foreground))" },
         // Marca Orça mais: amarelo, cinza e preto
-        brand: { DEFAULT: "#ffc400", dark: "#e0a800", light: "#fff4c7" },
+        brand: { DEFAULT: "#ffc400", dark: "#e0a800", light: "#fffbe8" },
         ink: { DEFAULT: "#111111", 2: "#1e1e1e", 3: "#3a3a3a" },
-        steel: { 5: "#6b6b6b", 3: "#c9c9c9", 2: "#e6e6e6", 1: "#f4f4f4" },
+        steel: { 5: "#737373", 3: "#d4d4d0", 2: "#ebebe8", 1: "#f5f5f3" },
       },
+      boxShadow: { soft: "0 1px 2px rgba(17,17,17,.04), 0 6px 20px rgba(17,17,17,.05)", pop: "0 10px 40px rgba(17,17,17,.14)" },
       borderRadius: { lg: "var(--radius)", md: "calc(var(--radius) - 2px)", sm: "calc(var(--radius) - 4px)" },
       keyframes: {
         "accordion-down": { from: { height: "0" }, to: { height: "var(--radix-accordion-content-height)" } },

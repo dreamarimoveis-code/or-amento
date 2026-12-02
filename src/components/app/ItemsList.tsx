@@ -28,8 +28,8 @@ export function ItemsList() {
   if (!quote.items.length) {
     return (
       <div className="px-2 py-6 text-center text-steel-5">
-        <b className="mb-1 block text-xl text-foreground">Ainda não tem nenhum item</b>
-        Toque num serviço lá em cima 👆
+        <b className="mb-1 block text-base font-medium text-foreground">Ainda não tem nenhum item</b>
+        Toque num serviço acima para começar.
       </div>
     );
   }
@@ -41,45 +41,45 @@ export function ItemsList() {
         if (!list.length) return null;
         return (
           <div key={cat}>
-            <div className="mb-2 mt-4 flex justify-between rounded-lg bg-brand px-3 py-1.5 text-sm font-black uppercase tracking-wide first:mt-0">
+            <div className="mb-2 mt-5 flex justify-between border-b border-border pb-1.5 text-[13px] font-semibold uppercase tracking-wide text-steel-5 first:mt-0">
               <span>{CATEGORIAS[cat]}</span>
               <span>{money(c.sums[cat])}</span>
             </div>
             {list.map((it) => (
-              <div key={it.id} className="mb-2.5 grid grid-cols-[1fr_auto] items-center gap-x-2 gap-y-2.5 rounded-2xl border-[2.5px] border-steel-2 p-3">
-                <Input className="min-h-12 font-bold" aria-label="Nome do item" value={it.nome} onChange={(e) => update(it.id, { nome: e.target.value })} placeholder="Nome do item" />
-                <button type="button" onClick={() => remove(it)} title="Tirar este item" aria-label="Tirar este item" className="grid h-11 w-11 place-items-center rounded-xl text-steel-5 hover:bg-red-50 hover:text-red-700">
+              <div key={it.id} className="mb-2.5 grid grid-cols-[1fr_auto] items-center gap-x-2 gap-y-2.5 rounded-xl border border-border bg-white p-3">
+                <Input className="min-h-11 font-medium" aria-label="Nome do item" value={it.nome} onChange={(e) => update(it.id, { nome: e.target.value })} placeholder="Nome do item" />
+                <button type="button" onClick={() => remove(it)} title="Tirar este item" aria-label="Tirar este item" className="grid h-10 w-10 place-items-center rounded-lg text-steel-5 hover:bg-red-50 hover:text-red-700">
                   <Trash2 className="h-5 w-5" />
                 </button>
 
                 <div className="col-span-2 flex flex-wrap items-end gap-x-4 gap-y-2.5">
                   <div>
-                    <span className="mb-0.5 block text-[13px] font-extrabold uppercase text-steel-5">Quantidade</span>
+                    <span className="mb-0.5 block text-xs font-medium text-steel-5">Quantidade</span>
                     <div className="flex items-center gap-1">
-                      <button type="button" onClick={() => bump(it, -1)} aria-label="Menos" className="h-12 w-[46px] rounded-xl border-[2.5px] border-ink bg-brand text-2xl font-black leading-none">
+                      <button type="button" onClick={() => bump(it, -1)} aria-label="Menos" className="h-11 w-10 rounded-lg border border-input bg-white text-xl leading-none hover:bg-secondary">
                         −
                       </button>
-                      <Input type="number" inputMode="decimal" min={0} step="any" value={it.qty} onChange={(e) => update(it.id, { qty: e.target.value })} className="min-h-12 w-[84px] px-1 text-center" />
-                      <button type="button" onClick={() => bump(it, 1)} aria-label="Mais" className="h-12 w-[46px] rounded-xl border-[2.5px] border-ink bg-brand text-2xl font-black leading-none">
+                      <Input type="number" inputMode="decimal" min={0} step="any" value={it.qty} onChange={(e) => update(it.id, { qty: e.target.value })} className="min-h-11 w-[72px] px-1 text-center" />
+                      <button type="button" onClick={() => bump(it, 1)} aria-label="Mais" className="h-11 w-10 rounded-lg border border-input bg-white text-xl leading-none hover:bg-secondary">
                         +
                       </button>
-                      <span className="min-w-[38px] pl-1 font-bold text-steel-5">{it.un}</span>
+                      <span className="min-w-[34px] pl-1 text-sm text-steel-5">{it.un}</span>
                     </div>
                   </div>
                   <div>
-                    <span className="mb-0.5 block text-[13px] font-extrabold uppercase text-steel-5">Preço de cada (R$)</span>
-                    <Input type="number" inputMode="decimal" min={0} step="0.01" value={it.price} onChange={(e) => setPrice(it, e.target.value)} className="min-h-12 w-[124px] text-right" />
+                    <span className="mb-0.5 block text-xs font-medium text-steel-5">Preço de cada (R$)</span>
+                    <Input type="number" inputMode="decimal" min={0} step="0.01" value={it.price} onChange={(e) => setPrice(it, e.target.value)} className="min-h-11 w-[112px] text-right" />
                   </div>
                   {it.min != null && (
                     <div>
-                      <span className="mb-0.5 block text-[13px] font-extrabold uppercase text-steel-5">Preço</span>
-                      <div className="flex overflow-hidden rounded-xl border-[2.5px] border-steel-3">
+                      <span className="mb-0.5 block text-xs font-medium text-steel-5">Preço</span>
+                      <div className="flex overflow-hidden rounded-lg border border-input">
                         {(["min", "med", "max"] as Tier[]).map((t) => (
                           <button
                             key={t}
                             type="button"
                             onClick={() => update(it.id, { ref: t, price: it[t] })}
-                            className={cn("min-h-11 border-r-2 border-steel-2 px-2.5 text-sm font-bold last:border-0", it.ref === t ? "bg-ink text-brand" : "bg-white")}
+                            className={cn("min-h-10 border-r border-input px-2.5 text-sm font-medium last:border-0", it.ref === t ? "bg-ink text-white" : "bg-white")}
                           >
                             {TIER_NAME[t]}
                           </button>
@@ -88,8 +88,8 @@ export function ItemsList() {
                     </div>
                   )}
                   <div className="ml-auto text-right">
-                    <span className="mb-0.5 block text-[13px] font-extrabold uppercase text-steel-5">Total</span>
-                    <b className="whitespace-nowrap text-[22px]">{money(num(it.qty) * num(it.price))}</b>
+                    <span className="mb-0.5 block text-xs font-medium text-steel-5">Total</span>
+                    <b className="whitespace-nowrap text-xl font-semibold">{money(num(it.qty) * num(it.price))}</b>
                   </div>
                 </div>
               </div>
@@ -97,9 +97,9 @@ export function ItemsList() {
           </div>
         );
       })}
-      <div className="mt-3.5 flex items-center justify-between rounded-xl bg-ink px-[18px] py-3.5 font-extrabold text-white">
+      <div className="mt-4 flex items-center justify-between border-t border-border pt-4 font-medium">
         <span>Total dos itens</span>
-        <b className="text-[28px] text-brand">{money(c.sub)}</b>
+        <b className="text-2xl font-semibold">{money(c.sub)}</b>
       </div>
     </div>
   );

@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Square, Volume2 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 /** Lê as instruções do passo em voz alta (acessibilidade para quem lê pouco). */
@@ -37,9 +38,10 @@ export function SpeakButton({ text }: { text: string }) {
     <button
       type="button"
       onClick={toggle}
-      className={cn("shrink-0 rounded-full border-2 border-ink px-3.5 py-2 text-[15px] font-extrabold", on ? "bg-brand" : "bg-white")}
+      className={cn("flex shrink-0 items-center gap-1.5 rounded-full border border-input px-3 py-1.5 text-sm font-medium hover:bg-secondary", on && "bg-brand-light")}
     >
-      {on ? "⏹ Parar" : "🔊 Ouvir"}
+      {on ? <Square className="h-3.5 w-3.5" /> : <Volume2 className="h-4 w-4" />}
+      {on ? "Parar" : "Ouvir"}
     </button>
   );
 }

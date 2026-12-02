@@ -1,4 +1,5 @@
 import { Fragment } from "react";
+import { FileDown, MessageCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { StepHead } from "@/components/app/StepHead";
 import { CATEGORIAS } from "@/data/catalog";
@@ -30,44 +31,44 @@ export function StepPronto({ onNew }: { onNew: () => void }) {
     <div className="animate-fade-up">
       <StepHead
         n={4}
-        title="Pronto! 🎉"
+        title="Pronto!"
         lead="Confira os dados. Depois baixe o PDF ou mande pelo WhatsApp."
         speak="Passo 4. Pronto! Seu orçamento está pronto. Confira o valor e toque no botão amarelo para baixar o PDF. Você também pode enviar pelo WhatsApp."
       />
       <div className="mb-4 grid gap-3">
-        <Button size="xl" className="min-h-16 text-[21px]" onClick={pdf}>
-          📄 Baixar PDF
+        <Button size="xl" onClick={pdf}>
+          <FileDown className="h-5 w-5" /> Baixar PDF
         </Button>
-        <Button variant="whatsapp" size="xl" className="text-[21px]" onClick={wa}>
-          💬 Enviar pelo WhatsApp
+        <Button variant="whatsapp" size="xl" onClick={wa}>
+          <MessageCircle className="h-5 w-5" /> Enviar pelo WhatsApp
         </Button>
       </div>
 
-      <div className="overflow-hidden rounded-md border-t-[10px] border-ink bg-white shadow-xl">
-        <div className="flex flex-wrap justify-between gap-3 border-b-[5px] border-brand bg-ink px-[18px] py-4 text-white">
+      <div className="overflow-hidden rounded-2xl border border-border bg-white shadow-soft">
+        <div className="flex flex-wrap justify-between gap-3 border-b border-border px-5 py-4">
           <div>
-            <b className="block text-xl">{company.name || "Seu nome / empresa"}</b>
-            <small className="block text-steel-3">{[company.phone, company.email].filter(Boolean).join(" · ")}</small>
+            <b className="block text-lg font-semibold">{company.name || "Seu nome / empresa"}</b>
+            <small className="block text-steel-5">{[company.phone, company.email].filter(Boolean).join(" · ")}</small>
           </div>
           <div className="text-right">
-            <b className="block text-2xl text-brand">ORÇAMENTO Nº {q.num}</b>
-            <small className="block text-steel-3">
+            <b className="block text-lg font-semibold">Orçamento nº {q.num}</b>
+            <small className="block text-steel-5">
               {brDate(q.date)}
               {validUntil(q) ? ` · válido até ${validUntil(q)}` : ""}
             </small>
           </div>
         </div>
-        <div className="px-[18px] py-4">
-          <div className="mb-3.5 grid gap-3 sm:grid-cols-2">
+        <div className="px-5 py-4">
+          <div className="mb-4 grid gap-3 sm:grid-cols-2">
             <div>
-              <span className="text-xs font-extrabold uppercase text-steel-5">Cliente</span>
+              <span className="text-xs font-medium text-steel-5">Cliente</span>
               <div>
                 <b>{q.client.name || "—"}</b>
               </div>
               <div>{q.client.phone}</div>
             </div>
             <div>
-              <span className="text-xs font-extrabold uppercase text-steel-5">Local da obra</span>
+              <span className="text-xs font-medium text-steel-5">Local da obra</span>
               <div>{q.obra.addr || "—"}</div>
             </div>
           </div>
@@ -76,7 +77,7 @@ export function StepPronto({ onNew }: { onNew: () => void }) {
           <div className="overflow-x-auto">
             <table className="mb-3.5 w-full border-collapse text-base">
               <thead>
-                <tr className="bg-ink-2 text-left text-[13px] uppercase text-brand">
+                <tr className="border-b border-border text-left text-xs font-medium text-steel-5">
                   <th className="p-2">Descrição</th>
                   <th className="p-2 text-right">Qtd.</th>
                   <th className="p-2 text-right">Unitário</th>
@@ -89,7 +90,7 @@ export function StepPronto({ onNew }: { onNew: () => void }) {
                   if (!list.length) return null;
                   return (
                     <Fragment key={cat}>
-                      <tr className="bg-brand text-[13px] font-extrabold uppercase">
+                      <tr className="bg-steel-1 text-xs font-semibold uppercase tracking-wide text-ink-3">
                         <td colSpan={4} className="p-2">
                           {CATEGORIAS[cat]}
                         </td>
@@ -115,29 +116,29 @@ export function StepPronto({ onNew }: { onNew: () => void }) {
 
           {c.bdi > 0 && (
             <>
-              <div className="flex justify-between border-b border-dashed border-steel-3 py-1.5">
+              <div className="flex justify-between border-b border-border py-1.5">
                 <span>Subtotal</span>
                 <b>{money(c.sub)}</b>
               </div>
-              <div className="flex justify-between border-b border-dashed border-steel-3 py-1.5">
+              <div className="flex justify-between border-b border-border py-1.5">
                 <span>Lucro e despesas ({fmtQty(q.bdi)}%)</span>
                 <b>{money(c.bdi)}</b>
               </div>
             </>
           )}
           {c.disc > 0 && (
-            <div className="flex justify-between border-b border-dashed border-steel-3 py-1.5">
+            <div className="flex justify-between border-b border-border py-1.5">
               <span>Desconto</span>
               <b>- {money(c.disc)}</b>
             </div>
           )}
-          <div className="mt-2 flex items-center justify-between rounded-lg bg-ink px-4 py-3 font-extrabold text-white">
-            <span>TOTAL</span>
-            <b className="text-[26px] text-brand">{money(c.total)}</b>
+          <div className="mt-3 flex items-center justify-between rounded-xl bg-steel-1 px-4 py-3 font-medium">
+            <span>Total</span>
+            <b className="text-2xl font-semibold">{money(c.total)}</b>
           </div>
 
           {pay.length > 0 && (
-            <div className="mt-3.5 border-l-[5px] border-brand bg-steel-1 px-3.5 py-2.5 text-[15px]">
+            <div className="mt-3 rounded-xl bg-steel-1 px-3.5 py-2.5 text-sm text-ink-3">
               <b>Pagamento:</b> {pay.join(" · ")}
               {q.pagto && (
                 <>
@@ -148,7 +149,7 @@ export function StepPronto({ onNew }: { onNew: () => void }) {
             </div>
           )}
           {(q.prazo || q.garantia) && (
-            <div className="mt-3.5 border-l-[5px] border-brand bg-steel-1 px-3.5 py-2.5 text-[15px]">
+            <div className="mt-3 rounded-xl bg-steel-1 px-3.5 py-2.5 text-sm text-ink-3">
               {q.prazo && (
                 <>
                   <b>Prazo:</b> {q.prazo}
@@ -162,16 +163,16 @@ export function StepPronto({ onNew }: { onNew: () => void }) {
               )}
             </div>
           )}
-          {q.obs && <div className="mt-3.5 whitespace-pre-line border-l-[5px] border-brand bg-steel-1 px-3.5 py-2.5 text-[15px]">{q.obs}</div>}
+          {q.obs && <div className="mt-3 whitespace-pre-line rounded-xl bg-steel-1 px-3.5 py-2.5 text-sm text-ink-3">{q.obs}</div>}
         </div>
       </div>
 
       <div className="mt-4 grid gap-3 sm:grid-cols-2">
-        <Button variant="dark" onClick={() => saveToHistory()}>
-          💾 Salvar em “Meus orçamentos”
+        <Button variant="outline" onClick={() => saveToHistory()}>
+          Salvar em “Meus orçamentos”
         </Button>
         <Button variant="outline" onClick={onNew}>
-          ✨ Fazer outro orçamento
+          Fazer outro orçamento
         </Button>
       </div>
     </div>

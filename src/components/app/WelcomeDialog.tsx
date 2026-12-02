@@ -35,24 +35,24 @@ export function WelcomeDialog({ open, onClose, onExample }: { open: boolean; onC
       <DialogContent>
         <DialogHeader>
           <DialogTitle>
-            👋 Bem-vindo ao <span className="text-brand">Orça mais</span>
+            Bem-vindo ao Orça mais
           </DialogTitle>
         </DialogHeader>
         <DialogDescription>Como usar o Orça mais em quatro passos.</DialogDescription>
         <DialogBody>
-          <p className="mb-3 text-lg text-ink-3">
+          <p className="mb-3 text-base text-steel-5">
             Faça um orçamento de obra em poucos minutos. <b>É grátis</b> e <b>não precisa de login</b>.
           </p>
           <ol className="my-3.5 grid gap-2.5">
             {steps.map((t, i) => (
-              <li key={i} className="flex items-center gap-3 rounded-xl bg-steel-1 px-3 py-2.5">
-                <b className="grid h-[38px] w-[38px] shrink-0 place-items-center rounded-full border-[3px] border-ink bg-brand text-lg">{i + 1}</b>
+              <li key={i} className="flex items-center gap-3 py-1.5">
+                <b className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-brand text-sm font-semibold">{i + 1}</b>
                 <span>{t}</span>
               </li>
             ))}
           </ol>
-          <p className="text-[15px] text-steel-5">
-            🔊 Em cada passo tem o botão <b>Ouvir</b> que lê as instruções em voz alta.
+          <p className="text-sm text-steel-5">
+            Em cada passo tem o botão <b>Ouvir</b> que lê as instruções em voz alta.
           </p>
           <div className="mt-4 grid gap-2.5">
             <Button size="xl" onClick={done}>

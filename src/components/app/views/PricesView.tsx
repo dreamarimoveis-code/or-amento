@@ -23,17 +23,17 @@ export function PricesView() {
   return (
     <div className="animate-fade-up">
       <div className="mb-3.5">
-        <h2 className="text-[26px] font-extrabold sm:text-[30px]">💰 Tabela de preços</h2>
-        <p className="text-lg text-ink-3">
+        <h2 className="text-[26px] font-semibold tracking-tight sm:text-[30px]">Tabela de preços</h2>
+        <p className="text-base text-steel-5">
           Preços <b>médios</b> de referência. Mude para os preços da sua cidade — fica salvo.
         </p>
       </div>
-      <section className="overflow-hidden rounded-2xl bg-white p-[18px] shadow-md">
-        <div className="mb-4 rounded-xl border-l-[6px] border-brand bg-brand-light px-4 py-3 text-base">
+      <section className="rounded-2xl border border-border bg-white p-5 shadow-soft">
+        <div className="mb-4 rounded-xl bg-brand-light px-4 py-3 text-[15px]">
           Cada item tem 3 preços: <b>Mais barato</b>, <b>Normal</b> (médio) e <b>Mais caro</b>. No orçamento você escolhe qual usar. Os valores são estimativas e variam por cidade e fornecedor.
         </div>
         <div className="mb-3.5 flex flex-wrap items-center gap-2.5">
-          <Input type="search" className="min-w-[200px] flex-1" placeholder="🔎 Procurar (ex.: cimento, reboco, piso)" value={q} onChange={(e) => setQ(e.target.value)} />
+          <Input type="search" className="min-w-[200px] flex-1" placeholder="Procurar (ex.: cimento, reboco, piso)" value={q} onChange={(e) => setQ(e.target.value)} />
           <Button
             onClick={() => {
               setPrices((x) => [{ id: uid(), cat: cat || "mo", nome: "Novo item", un: "un", min: 0, med: 0, max: 0 }, ...x]);
@@ -67,7 +67,7 @@ export function PricesView() {
         <div className="overflow-x-auto">
           <table className="w-full border-collapse">
             <thead>
-              <tr className="bg-ink-2 text-left text-[13px] uppercase text-brand">
+              <tr className="border-b border-border text-left text-xs font-medium text-steel-5">
                 {["Tipo", "Nome", "Unidade", "Mais barato", "Normal", "Mais caro", ""].map((h, i) => (
                   <th key={i} className="whitespace-nowrap p-2.5">
                     {h}
@@ -106,7 +106,7 @@ export function PricesView() {
                         type="number"
                         step="0.01"
                         min={0}
-                        className={`${cell} w-[112px] text-base ${f === "med" ? "font-extrabold" : ""}`}
+                        className={`${cell} w-[112px] text-base ${f === "med" ? "font-semibold" : ""}`}
                         value={p[f]}
                         onChange={(e) => edit(p.id, { [f]: num(e.target.value) })}
                         aria-label={f}

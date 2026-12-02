@@ -5,23 +5,23 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl font-extrabold transition active:translate-y-0.5 disabled:pointer-events-none disabled:opacity-45 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ink/40",
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl font-semibold transition active:scale-[.98] disabled:pointer-events-none disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink/40 focus-visible:ring-offset-2",
   {
     variants: {
       variant: {
-        default: "bg-primary text-primary-foreground shadow-[0_4px_0_hsl(var(--brand-dark))] hover:brightness-105",
-        dark: "bg-ink text-white shadow-[0_4px_0_#000] hover:bg-ink-2",
-        outline: "border-2 border-border bg-white text-foreground hover:bg-secondary",
+        default: "bg-primary text-primary-foreground hover:bg-brand-dark",
+        dark: "bg-ink text-white hover:bg-ink-3",
+        outline: "border border-input bg-white text-foreground hover:bg-secondary",
         ghost: "hover:bg-secondary",
-        danger: "border-2 border-red-200 bg-white text-red-700 hover:bg-red-50",
-        whatsapp: "bg-[#1faa59] text-white shadow-[0_4px_0_#15803f] hover:brightness-105",
+        danger: "border border-red-200 bg-white text-red-700 hover:bg-red-50",
+        whatsapp: "bg-[#1faa59] text-white hover:bg-[#188a49]",
       },
       size: {
-        default: "min-h-12 px-5 text-[17px]",
-        sm: "min-h-10 px-3.5 text-[15px]",
-        lg: "min-h-14 px-6 text-xl",
-        xl: "min-h-16 w-full rounded-2xl px-6 text-xl",
-        icon: "h-11 w-11",
+        default: "min-h-11 px-5 text-base",
+        sm: "min-h-9 px-3.5 text-sm",
+        lg: "min-h-12 px-6 text-base",
+        xl: "min-h-14 w-full px-6 text-lg",
+        icon: "h-10 w-10",
       },
     },
     defaultVariants: { variant: "default", size: "default" },

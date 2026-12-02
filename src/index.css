@@ -12,18 +12,18 @@
     --popover-foreground: 0 0% 7%;
     --primary: 46 100% 50%;
     --primary-foreground: 0 0% 7%;
-    --secondary: 0 0% 96%;
+    --secondary: 40 10% 96%;
     --secondary-foreground: 0 0% 7%;
-    --muted: 0 0% 96%;
+    --muted: 40 10% 96%;
     --muted-foreground: 0 0% 42%;
-    --accent: 46 100% 90%;
+    --accent: 48 100% 94%;
     --accent-foreground: 0 0% 7%;
     --destructive: 350 78% 43%;
     --destructive-foreground: 0 0% 100%;
-    --border: 0 0% 79%;
-    --input: 0 0% 79%;
+    --border: 40 8% 90%;
+    --input: 40 6% 84%;
     --ring: 0 0% 7%;
-    --radius: 0.75rem;
+    --radius: 0.875rem;
     --brand-dark: 42 100% 44%;
   }
 }
@@ -31,18 +31,12 @@
 @layer base {
   * { @apply border-border; -webkit-tap-highlight-color: transparent; }
   html { scroll-behavior: smooth; scroll-padding-top: 84px; }
-  body { @apply bg-steel-2 font-sans text-lg leading-relaxed text-foreground antialiased; }
-  :focus-visible { outline: 3px solid #111; outline-offset: 2px; }
+  body { @apply bg-[#fafaf8] font-sans text-[17px] leading-relaxed text-foreground antialiased; }
+  :focus-visible { outline: 2px solid #111; outline-offset: 2px; }
 }
 
 @layer components {
-  .hazard {
-    height: 10px;
-    background: repeating-linear-gradient(-45deg, #ffc400 0 16px, #111 16px 32px);
-  }
-  .kicker {
-    @apply inline-block rounded-full bg-ink px-3 py-0.5 text-[13px] font-extrabold uppercase tracking-wider text-brand;
-  }
+  .eyebrow { @apply text-[13px] font-medium tracking-wide text-steel-5; }
 }
 
 @media (prefers-reduced-motion: reduce) {

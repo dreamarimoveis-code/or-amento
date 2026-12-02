@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { toast } from "sonner";
-import { Plus } from "lucide-react";
+import { Check, CircleHelp, ClipboardList, FolderOpen, HardHat, Plus, Tags, type LucideIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { StepCliente } from "@/components/app/steps/StepCliente";
 import { StepServicos } from "@/components/app/steps/StepServicos";
@@ -18,11 +18,11 @@ import { cn } from "@/lib/utils";
 import { AppStateProvider, KEY, useApp } from "@/state/AppState";
 
 type View = "novo" | "historico" | "precos" | "empresa";
-const MENU: { id: View; icon: string; label: string }[] = [
-  { id: "novo", icon: "📋", label: "Novo orçamento" },
-  { id: "historico", icon: "🗂️", label: "Meus orçamentos" },
-  { id: "precos", icon: "💰", label: "Preços" },
-  { id: "empresa", icon: "👷", label: "Meus dados" },
+const MENU: { id: View; icon: LucideIcon; label: string }[] = [
+  { id: "novo", icon: ClipboardList, label: "Novo orçamento" },
+  { id: "historico", icon: FolderOpen, label: "Orçamentos" },
+  { id: "precos", icon: Tags, label: "Preços" },
+  { id: "empresa", icon: HardHat, label: "Meus dados" },
 ];
 const STEPS = ["Cliente", "Serviços", "Pagamento", "Pronto!"];
 
@@ -78,64 +78,58 @@ function Builder() {
 
   return (
     <div className="min-h-screen pb-28">
-      <header className="sticky top-0 z-30 bg-ink">
-        <div className="mx-auto flex max-w-[1100px] flex-wrap items-center gap-3.5 px-4 py-2.5">
-          <Link to="/" className="flex items-center gap-2.5 text-white no-underline" aria-label="Orça mais — página inicial">
-            <span className="grid h-[46px] w-[46px] place-items-center rounded-xl border-2 border-brand bg-ink-2">
-              <Plus className="h-7 w-7 text-brand" strokeWidth={4} />
+      <header className="sticky top-0 z-30 border-b border-border bg-white/90 backdrop-blur">
+        <div className="mx-auto flex max-w-[1100px] flex-wrap items-center gap-x-4 gap-y-1 px-4 py-2">
+          <Link to="/" className="flex items-center gap-2 text-foreground no-underline" aria-label="Orça mais — página inicial">
+            <span className="grid h-8 w-8 place-items-center rounded-lg bg-brand">
+              <Plus className="h-5 w-5 text-ink" strokeWidth={3} />
             </span>
-            <span>
-              <b className="block text-[26px] leading-none">
-                Orça <em className="not-italic text-brand">mais</em>
-              </b>
-              <small className="hidden text-xs text-steel-3 sm:block">Orçamento de obra fácil e grátis</small>
-            </span>
+            <b className="text-lg font-semibold tracking-tight">Orça mais</b>
           </Link>
-          <nav className="flex w-full justify-between gap-1 sm:ml-auto sm:w-auto" aria-label="Menu principal">
+          <nav className="flex w-full justify-between gap-0.5 sm:ml-auto sm:w-auto" aria-label="Menu principal">
             {MENU.map((m) => (
               <button
                 key={m.id}
                 type="button"
                 onClick={() => go(m.id)}
                 className={cn(
-                  "flex flex-1 flex-col items-center gap-0 rounded-xl px-1 py-1.5 text-xs font-bold sm:flex-none sm:flex-row sm:gap-1.5 sm:px-3 sm:py-2 sm:text-[15px]",
-                  view === m.id ? "bg-brand text-ink" : "text-steel-3 hover:bg-ink-3 hover:text-white",
+                  "flex flex-1 flex-col items-center gap-0.5 rounded-lg px-1 py-1.5 text-[11px] font-medium sm:flex-none sm:flex-row sm:gap-1.5 sm:px-3 sm:py-2 sm:text-sm",
+                  view === m.id ? "bg-secondary text-foreground" : "text-steel-5 hover:bg-secondary hover:text-foreground",
                 )}
               >
-                <i className="text-xl not-italic sm:text-lg">{m.icon}</i>
+                <m.icon className="h-[18px] w-[18px]" />
                 <span>{m.label}</span>
               </button>
             ))}
-            <button type="button" onClick={() => setWelcome(true)} className="flex flex-1 flex-col items-center rounded-xl px-1 py-1.5 text-xs font-bold text-steel-3 hover:bg-ink-3 hover:text-white sm:flex-none sm:flex-row sm:gap-1.5 sm:px-3 sm:py-2 sm:text-[15px]">
-              <i className="text-xl not-italic sm:text-lg">❓</i>
-              <span>Como usar</span>
+            <button type="button" onClick={() => setWelcome(true)} className="flex flex-1 flex-col items-center gap-0.5 rounded-lg px-1 py-1.5 text-[11px] font-medium text-steel-5 hover:bg-secondary hover:text-foreground sm:flex-none sm:flex-row sm:gap-1.5 sm:px-3 sm:py-2 sm:text-sm">
+              <CircleHelp className="h-[18px] w-[18px]" />
+              <span>Ajuda</span>
             </button>
           </nav>
         </div>
-        <div className="hazard !h-2" />
       </header>
 
-      <main className="mx-auto max-w-[860px] px-3.5 pb-2.5 pt-[18px]">
+      <main className="mx-auto max-w-[760px] px-4 pb-2.5 pt-6">
         {view === "novo" && (
           <>
-            <ol className="mb-[18px] flex" aria-label="Passos">
+            <ol className="mb-7 flex" aria-label="Passos">
               {STEPS.map((s, i) => {
                 const n = i + 1;
                 const cur = n === step;
                 const done = n < step;
                 return (
                   <li key={s} className="relative flex-1 text-center">
-                    {i > 0 && <span className={cn("absolute left-[-50%] top-5 h-1 w-full", cur || done ? "bg-ink" : "bg-steel-3")} />}
-                    <button type="button" onClick={() => goStep(n)} className="relative z-10 flex w-full flex-col items-center gap-1">
+                    {i > 0 && <span className={cn("absolute left-[-50%] top-3.5 h-px w-full", cur || done ? "bg-ink" : "bg-steel-3")} />}
+                    <button type="button" onClick={() => goStep(n)} className="relative z-10 flex w-full flex-col items-center gap-1.5">
                       <b
                         className={cn(
-                          "grid h-[42px] w-[42px] place-items-center rounded-full border-[3px] text-[19px] transition",
-                          cur ? "scale-110 border-ink bg-brand text-ink" : done ? "border-ink bg-ink text-brand" : "border-steel-3 bg-white text-steel-5",
+                          "grid h-7 w-7 place-items-center rounded-full text-[13px] font-semibold transition",
+                          cur ? "bg-ink text-white ring-4 ring-brand/50" : done ? "bg-brand text-ink" : "border border-steel-3 bg-white text-steel-5",
                         )}
                       >
-                        {n}
+                        {done ? <Check className="h-4 w-4" strokeWidth={3} /> : n}
                       </b>
-                      <span className={cn("text-sm font-bold", cur || done ? "text-ink" : "text-steel-5")}>{s}</span>
+                      <span className={cn("text-[13px] font-medium", cur ? "text-foreground" : "text-steel-5")}>{s}</span>
                     </button>
                   </li>
                 );
@@ -159,25 +153,23 @@ function Builder() {
         {view === "empresa" && <CompanyView />}
       </main>
 
-      <footer className="px-4 pb-5 pt-4 text-center text-sm text-steel-5">
-        <b>Orça mais</b> — grátis, sem login e sem cadastro. Seus dados ficam só neste aparelho.
-        <br />
-        Os preços são médias de referência e não substituem a cotação da sua região.
+      <footer className="px-4 pb-5 pt-6 text-center text-xs text-steel-5">
+        Grátis, sem login. Seus dados ficam só neste aparelho. Os preços são médias de referência.
       </footer>
 
       {view === "novo" && (
-        <div className="fixed inset-x-0 bottom-0 z-20 border-t-[5px] border-brand bg-ink">
-          <div className="mx-auto flex max-w-[860px] items-center justify-between gap-3 px-3.5 py-2.5">
+        <div className="fixed inset-x-0 bottom-0 z-20 border-t border-border bg-white/95 backdrop-blur">
+          <div className="mx-auto flex max-w-[760px] items-center justify-between gap-3 px-4 py-3">
             <div>
-              <small className="block text-[13px] text-steel-3">Total até agora</small>
-              <b className="text-xl leading-none text-brand sm:text-[26px]">{money(total)}</b>
+              <small className="block text-xs text-steel-5">Total até agora</small>
+              <b className="text-xl font-semibold leading-none sm:text-2xl">{money(total)}</b>
             </div>
             <div className="flex gap-2">
-              <Button variant="dark" size="lg" className={cn("border-2 border-ink-3 px-3.5 sm:px-5", step === 1 && "invisible")} onClick={() => goStep(step - 1)}>
-                ← Voltar
+              <Button variant="outline" className={cn(step === 1 && "invisible")} onClick={() => goStep(step - 1)}>
+                Voltar
               </Button>
-              <Button size="lg" className="px-3.5 text-base sm:px-5 sm:text-xl" onClick={next}>
-                {step === 3 ? "Ver orçamento pronto →" : step === 4 ? "📄 Baixar PDF" : "Continuar →"}
+              <Button size="lg" onClick={next}>
+                {step === 3 ? "Ver orçamento" : step === 4 ? "Baixar PDF" : "Continuar"}
               </Button>
             </div>
           </div>

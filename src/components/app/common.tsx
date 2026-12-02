@@ -5,21 +5,21 @@ import { cn } from "@/lib/utils";
 export function Field({ label, children, className }: { label: ReactNode; children: ReactNode; className?: string }) {
   return (
     <label className={cn("block", className)}>
-      <span className="mb-1.5 block text-[17px] font-extrabold">{label}</span>
+      <span className="mb-1.5 block text-[15px] font-medium text-ink-3">{label}</span>
       {children}
     </label>
   );
 }
 
-/** Cartão com cabeçalho preto */
+/** Cartão simples com título */
 export function Card({ title, sub, children, className }: { title: ReactNode; sub?: ReactNode; children: ReactNode; className?: string }) {
   return (
-    <section className={cn("mb-4 overflow-hidden rounded-2xl bg-white shadow-md", className)}>
-      <header className="flex flex-wrap items-center justify-between gap-2 bg-ink px-[18px] py-3 text-[17px] font-extrabold text-brand">
-        <span>{title}</span>
-        {sub && <span className="text-sm font-normal text-steel-3">{sub}</span>}
+    <section className={cn("mb-4 rounded-2xl border border-border bg-white p-5 shadow-soft", className)}>
+      <header className="mb-4 flex flex-wrap items-baseline justify-between gap-2">
+        <h3 className="text-[17px] font-semibold">{title}</h3>
+        {sub && <span className="text-sm text-steel-5">{sub}</span>}
       </header>
-      <div className="p-[18px]">{children}</div>
+      {children}
     </section>
   );
 }
@@ -31,8 +31,8 @@ export function Chip({ on, children, onClick }: { on?: boolean; children: ReactN
       type="button"
       onClick={onClick}
       className={cn(
-        "min-h-11 rounded-full border-[2.5px] px-4 py-1.5 text-base font-bold transition",
-        on ? "border-ink bg-ink text-brand" : "border-steel-3 bg-white hover:bg-secondary",
+        "min-h-10 rounded-full border px-4 py-1.5 text-[15px] font-medium transition",
+        on ? "border-ink bg-ink text-white" : "border-input bg-white hover:bg-secondary",
       )}
     >
       {children}
@@ -46,10 +46,10 @@ export function Opt({ on, title, small, onClick }: { on?: boolean; title: ReactN
     <button
       type="button"
       onClick={onClick}
-      className={cn("flex min-h-[72px] flex-col gap-0.5 rounded-2xl border-[3px] px-3 py-3.5 text-left transition", on ? "border-ink bg-brand" : "border-steel-3 bg-white hover:bg-secondary")}
+      className={cn("flex min-h-[68px] flex-col gap-0.5 rounded-xl border px-3.5 py-3 text-left transition", on ? "border-ink bg-brand-light ring-1 ring-ink" : "border-input bg-white hover:bg-secondary")}
     >
-      <b className="text-lg">{title}</b>
-      {small && <small className={cn("text-sm font-normal", on ? "text-ink-2" : "text-steel-5")}>{small}</small>}
+      <b className="text-base font-semibold">{title}</b>
+      {small && <small className={"text-sm font-normal text-steel-5"}>{small}</small>}
     </button>
   );
 }
@@ -68,11 +68,11 @@ export function Hint({ text }: { text: string }) {
   }, [open]);
   return (
     <span ref={ref} className="relative ml-1 inline-block align-middle">
-      <button type="button" onClick={() => setOpen((o) => !o)} aria-label="Explicação" className="h-6 w-6 rounded-full bg-ink text-sm font-black text-brand">
+      <button type="button" onClick={() => setOpen((o) => !o)} aria-label="Explicação" className="h-5 w-5 rounded-full border border-input bg-white text-xs font-semibold text-steel-5 hover:bg-secondary">
         ?
       </button>
       {open && (
-        <span role="tooltip" className="absolute left-0 top-8 z-40 w-64 rounded-xl border-2 border-brand bg-ink p-3 text-base font-normal leading-snug text-white shadow-xl">
+        <span role="tooltip" className="absolute left-0 top-8 z-40 w-64 rounded-xl bg-ink p-3 text-sm font-normal leading-snug text-white shadow-pop">
           {text}
         </span>
       )}

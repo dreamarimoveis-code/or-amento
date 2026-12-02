@@ -19,7 +19,7 @@ export function CatalogDialog({ open, onClose, onAdd }: { open: boolean; onClose
     <Dialog open={open} onOpenChange={(o) => !o && onClose()}>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>🔎 Lista completa</DialogTitle>
+          <DialogTitle>Lista completa</DialogTitle>
         </DialogHeader>
         <DialogDescription>Procure e toque no item para adicionar ao orçamento.</DialogDescription>
         <DialogBody>
@@ -27,12 +27,12 @@ export function CatalogDialog({ open, onClose, onAdd }: { open: boolean; onClose
           <div className="mt-2.5 max-h-[55vh] overflow-auto">
             {groups.length === 0 && (
               <div className="p-6 text-center text-steel-5">
-                <b className="block text-xl text-foreground">Nada encontrado</b>Use “Item que não está na lista”.
+                <b className="block text-base font-medium text-foreground">Nada encontrado</b>Use “Item que não está na lista”.
               </div>
             )}
             {groups.map((g) => (
               <div key={g.cat}>
-                <div className="mt-2.5 rounded-lg bg-steel-1 px-3 py-2 text-[13px] font-black uppercase text-ink-3">{CATEGORIAS[g.cat]}</div>
+                <div className="mt-3 px-3 py-1.5 text-xs font-semibold uppercase tracking-wide text-steel-5">{CATEGORIAS[g.cat]}</div>
                 {g.list.map((p) => (
                   <button
                     key={p.id}
@@ -43,7 +43,7 @@ export function CatalogDialog({ open, onClose, onAdd }: { open: boolean; onClose
                       setQ("");
                       onClose();
                     }}
-                    className="flex min-h-[52px] w-full items-center justify-between gap-2.5 border-b border-steel-2 p-3 text-left hover:bg-brand-light"
+                    className="flex min-h-[52px] w-full items-center justify-between gap-2.5 border-b border-steel-2 p-3 text-left hover:bg-steel-1"
                   >
                     <b>{p.nome}</b>
                     <span className="whitespace-nowrap text-sm text-steel-5">
